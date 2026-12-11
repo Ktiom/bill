@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр: Техника изготовления бюгельных протезов (288 вопросов)</title>
+  <style>
+    /* ===== CSS-переменные и базовая медицинская палитра ===== */
+    :root {
+      --bg: #f3f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fbfd;
+      --primary: #0f3d5e;
+      --primary-hover: #0a2d47;
+      --accent: #0d9488;
+      --accent-light: #e6f7f5;
+      --accent-hover: #0f766e;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #dce5ee;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 6px 24px rgba(15, 61, 94, 0.07);
+      --shadow-sm: 0 2px 8px rgba(15, 61, 94, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Шапка ===== */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #15557a 100%);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 4px 16px rgba(15, 61, 94, 0.15);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ===== Основной контейнер ===== */
+    main {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    /* ===== Стартовый экран ===== */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: var(--surface-alt);
+    }
+
+    .mode-card.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .mode-card h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .mode-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .count-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .slider-row input[type="number"] {
+      width: 82px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .group-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .group-item:hover {
+      border-color: var(--accent);
+    }
+
+    .group-item.selected {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+
+    .group-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .group-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .group-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .group-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .start-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .pool-summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .pool-summary strong {
+      color: var(--primary);
+    }
+
+    /* ===== Экран тестирования ===== */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-progress-text {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .quiz-timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #0284c7);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag-ticket {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .tag-group {
+      background: var(--accent-light);
+      color: #0f766e;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f8fafc;
+    }
+
+    .option-card:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-card.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .option-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-card.correct .option-key {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .option-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-card.wrong .option-key {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      font-size: 0.92rem;
+      color: #0c4a6e;
+    }
+
+    .explanation-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .kbd-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Экран результатов ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .weak-alert {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .weak-alert.all-good {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-left-color: var(--success);
+    }
+
+    .weak-alert h3 {
+      font-size: 1rem;
+      color: #9a3412;
+      margin-bottom: 8px;
+    }
+
+    .weak-alert.all-good h3 {
+      color: #166534;
+    }
+
+    .weak-item {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .weak-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--danger);
+      gap: 8px;
+    }
+
+    .weak-tickets {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .analytics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .analytics-row {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+    }
+
+    .analytics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .analytics-bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .analytics-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bar-good { background: var(--success); }
+    .bar-warn { background: var(--warning); }
+    .bar-bad  { background: var(--danger); }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* ===== Разбор ответов ===== */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .review-item.rev-correct { border-left-color: var(--success); }
+    .review-item.rev-wrong   { border-left-color: var(--danger); }
+
+    .review-q {
+      font-weight: 700;
+      margin: 6px 0 8px;
+      font-size: 0.96rem;
+    }
+
+    .review-ans {
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .review-exp {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ===== Модальное окно ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ===== Адаптивность ===== */
+    @media (max-width: 680px) {
+      .card { padding: 16px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .kbd-hint { display: none; }
+      .question-text { font-size: 1.03rem; }
+      .btn { width: 100%; }
+      .quiz-actions .btn { width: auto; flex: 1; }
+      .section-title .btn { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Тренажёр: Техника изготовления бюгельных протезов</h1>
+      <p>ГВМК им. Д. Калматаева • Специальность «Стоматология» (Дантист) • 72 уникальных билета</p>
+    </div>
+    <div class="header-badge" id="totalDbBadge">База: 288 вопросов</div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= ЭКРАН 1: НАСТРОЙКА ТЕСТА ================= -->
+  <section id="startScreen">
+    <div class="card">
+      <div class="section-title">1. Режим прохождения</div>
+      <div class="mode-grid">
+        <div class="mode-card active" id="modeTrain" onclick="selectMode('train')">
+          <h3>Тренировка (с разбором)</h3>
+          <p>Сразу показывает правильный ответ и клиническое пояснение после каждого вопроса.</p>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <h3>Экзамен (проверка знаний)</h3>
+          <p>Без подсказок во время теста. Полная аналитика и разбор ошибок — в конце.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>2. Тематические группы (8 групп)</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllGroups(true)">Выбрать все</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllGroups(false)">Снять все</button>
+        </div>
+      </div>
+      <div class="groups-grid" id="groupsContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">3. Количество вопросов в тесте</div>
+      <div class="count-controls">
+        <div class="slider-row">
+          <input type="range" id="countSlider" min="1" max="288" value="20" oninput="syncCountFromSlider()">
+          <input type="number" id="countInput" min="1" max="288" value="20" oninput="syncCountFromInput()">
+        </div>
+        <div class="presets" id="presetsContainer">
+          <button type="button" class="preset-btn" data-val="10" onclick="setPreset(10)">10</button>
+          <button type="button" class="preset-btn active" data-val="20" onclick="setPreset(20)">20</button>
+          <button type="button" class="preset-btn" data-val="40" onclick="setPreset(40)">40</button>
+          <button type="button" class="preset-btn" data-val="80" onclick="setPreset(80)">80</button>
+          <button type="button" class="preset-btn" data-val="all" onclick="setPreset('all')">Все доступные</button>
+        </div>
+        <div class="start-footer">
+          <div class="pool-summary" id="poolSummary">Доступно вопросов: <strong>288</strong></div>
+          <button type="button" class="btn btn-accent" id="startBtn" onclick="startQuiz()">Начать тестирование →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЭКРАН 2: ПРОХОЖДЕНИЕ ТЕСТА ================= -->
+  <section id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="quiz-topbar">
+        <div class="quiz-progress-text" id="quizCounter">Вопрос 1 из 20</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="quiz-timer" id="quizTimer">00:00</div>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="openFinishModal()">Завершить досрочно</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-tags">
+        <span class="tag tag-ticket" id="tagTicket">Билет № 1</span>
+        <span class="tag tag-group" id="tagGroup">Группа 1</span>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="explanation-box hidden" id="explanationBox">
+        <strong>Клинико-лабораторное пояснение:</strong>
+        <span id="explanationText"></span>
+      </div>
+
+      <div class="quiz-actions">
+        <span class="kbd-hint">Клавиши: 1–4 — выбор ответа, Enter — далее</span>
+        <button type="button" class="btn btn-primary" id="nextBtn" disabled onclick="nextQuestion()">Следующий вопрос →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЭКРАН 3: РЕЗУЛЬТАТЫ И АНАЛИТИКА ================= -->
+  <section id="resultScreen" class="hidden">
+    <div class="card">
+      <div class="section-title">Итоги тестирования</div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="resScore">0 / 0</div>
+          <div class="stat-label">Верных ответов</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resPercent">0%</div>
+          <div class="stat-label">Точность</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resGrade">—</div>
+          <div class="stat-label">Оценка</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resTime">00:00</div>
+          <div class="stat-label">Затрачено времени</div>
+        </div>
+      </div>
+
+      <!-- Блок отстающих групп -->
+      <div class="weak-alert" id="weakBlock"></div>
+
+      <div class="section-title" style="margin-top:20px;">Детальная аналитика по группам</div>
+      <div class="analytics-list" id="analyticsList"></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-accent hidden" id="btnPracticeWeak" onclick="practiceWeakGroups()">Проработать отстающие группы</button>
+        <button type="button" class="btn btn-primary hidden" id="btnRetryWrong" onclick="retryWrongQuestions()">Работа над ошибками</button>
+        <button type="button" class="btn btn-outline" id="btnToggleReview" onclick="toggleReview()">Разбор всех ответов</button>
+        <button type="button" class="btn btn-outline" onclick="goHome()">Новый тест</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="reviewCard">
+      <div class="section-title">Разбор всех ответов</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Модальное окно досрочного завершения -->
+<div class="modal-backdrop hidden" id="finishModal">
+  <div class="modal-box">
+    <h3>Завершить тест досрочно?</h3>
+    <p>Результаты и аналитика по отстающим группам будут подсчитаны только по тем вопросам, на которые вы уже дали ответ.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeFinishModal()">Отмена</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="confirmEarlyFinish()">Завершить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ============================================================================
+     ТЕМАТИЧЕСКИЕ ГРУППЫ (8 групп, 72 уникальных билета, 288 вопросов)
+     ============================================================================ */
+  const GROUPS = [
+    { id: 1, name: "Основы бюгельного протезирования и планирование", tickets: "1, 4, 7, 12, 32, 35, 38, 43, 51, 67" },
+    { id: 2, name: "Дуги (бюгели), скаты и элементы каркаса", tickets: "2, 5, 10, 13, 19, 30/78, 59" },
+    { id: 3, name: "Кламмерные системы (Нея) и шинирование", tickets: "15, 18, 21, 24, 27, 29, 46/71, 53" },
+    { id: 4, name: "Параллелометрия", tickets: "48, 52, 54, 75" },
+    { id: 5, name: "Оттиски, оттискные массы и индивидуальные ложки", tickets: "26, 28/77, 31, 34, 37, 47, 58, 61, 72, 76" },
+    { id: 6, name: "Гипс, дублирование, воски, моделировка и огнеупорные массы", tickets: "3, 6, 8, 14, 16, 17, 20, 22, 23, 25, 33, 60, 62, 65, 73" },
+    { id: 7, name: "Литьё, КХС и обработка каркаса", tickets: "49, 56, 57, 64, 68" },
+    { id: 8, name: "Окклюзия, постановка зубов, пластмассы и материаловедение", tickets: "9, 11, 36, 39, 40/70, 41/74, 42, 44, 45, 50, 55, 63/69, 66" }
+  ];
+
+  /* ============================================================================
+     БАЗА ВОПРОСОВ: [groupId, ticketLabel, question, [opt0, opt1, opt2, opt3], correctIdx, explanation]
+     Строго по 4 сложных вопроса на каждый из 72 уникальных билетов = 288 вопросов.
+     ============================================================================ */
+  const QUESTIONS_RAW = [
+    // ==================== ГРУППА 1 (10 билетов: 1, 4, 7, 12, 32, 35, 38, 43, 51, 67) ====================
+    // Билет 1
+    [1, "1", "Какое минимальное количество устойчивых опорных зубов с выраженной клинической коронкой требуется для надёжной фиксации классического бюгельного протеза?", ["Не менее 2 зубов", "Не менее 4–6 зубов", "Не менее 8 зубов", "Достаточно 1 корня со штифтом"], 1, "Для полноценного перераспределения нагрузки и стабилизации бюгельного протеза необходимо минимум 4–6 устойчивых опорных зубов."],
+    [1, "1", "При каком классе дефектов по Кеннеди бюгельный протез показан в качестве шинирующе-замещающей конструкции при отсутствии боковых зубов с обеих сторон?", ["I класс по Кеннеди", "II класс по Кеннеди", "III класс по Кеннеди", "IV класс по Кеннеди"], 0, "I класс по Кеннеди — это двусторонние концевые дефекты зубного ряда."],
+    [1, "1", "Какая степень подвижности зубов при пародонтите является показанием к изготовлению шинирующего бюгельного протеза?", ["Только IV степень", "I–II степень подвижности", "Исключительно при полном отсутствии подвижности", "III–IV степень с атрофией кости более 3/4"], 1, "Шинирующий бюгельный протез эффективен при лёгкой и средней степени пародонтита (подвижность I–II степени)."],
+    [1, "1", "Почему при глубоком прикусе планирование бюгельного протеза требует особой осторожности?", ["Из-за невозможности снять оттиск", "Из-за риска завышения прикуса окклюзионными накладками", "Из-за невозможности отлить каркас из КХС", "Из-за отсутствия ретенционных зон на молярах"], 1, "При глубоком прикусе мало межокклюзионного пространства, поэтому окклюзионные накладки могут завышать прикус без препарирования лож."],
+
+    // Билет 4
+    [1, "4", "Каков главный биомеханический принцип передачи жевательного давления в бюгельном протезе?", ["100% на слизистую оболочку", "Смешанный путь: через окклюзионные накладки на периодонт зубов и через сёдла на слизистую", "Исключительно на твёрдое нёбо", "Только через вестибулярные плечи кламмеров"], 1, "Смешанная (полуфизиологическая) передача нагрузки разгружает слизистую и замедляет атрофию альвеолярного гребня."],
+    [1, "4", "Через какой элемент бюгельного протеза вертикальное жевательное давление передаётся по продольной оси опорного зуба?", ["Через ретенционный кончик плеча", "Через окклюзионную накладку", "Через ограничитель базиса", "Через седлосетку"], 1, "Именно окклюзионная накладка воспринимает вертикальную нагрузку и направляет её по оси зуба."],
+    [1, "4", "Что в переводе с немецкого означает слово «Bügel»?", ["Опора", "Кламмер", "Дуга", "Сетка"], 2, "Bügel в переводе с немецкого означает «дуга», что отражает основу конструкции протеза."],
+    [1, "4", "Какое клиническое преимущество бюгельного протеза напрямую связано с уменьшением площади его базиса?", ["Снижение стоимости изготовления", "Сохранение вкусовой, температурной чувствительности и быстрая адаптация речи", "Возможность починки за 5 минут", "Отсутствие необходимости в параллелометрии"], 1, "Открытое нёбо и минимальное перекрытие подъязычной зоны сохраняют рецепторные поля и дикцию."],
+
+    // Билет 7
+    [1, "7", "Какой элемент каркаса бюгельного протеза жёстко соединяет опорно-удерживающие кламмеры и сёдла с главной дугой?", ["Ограничитель базиса", "Ответвление (малый соединитель)", "Окклюзионная накладка", "Калибр"], 1, "Ответвления (малые соединители) связывают кламмеры и седловидные части с дугой."],
+    [1, "7", "Какой сплав является основным для изготовления цельнолитого каркаса бюгельного протеза?", ["Латунь", "Кобальтохромовый сплав (КХС)", "Серебряно-палладиевый припой", "Легкоплавкий сплав Мелотта"], 1, "КХС обладает высокой прочностью, упругостью и малым весом, что идеально для тонких каркасов."],
+    [1, "7", "Какой элемент НЕ входит в состав металлического каркаса бюгельного протеза?", ["Дуга (бюгель)", "Седлосетка", "Акриловый базис с искусственными зубами", "Ограничитель базиса"], 2, "Акриловый базис и искусственные зубы фиксируются на каркасе, но не являются его металлической частью."],
+    [1, "7", "Какую функцию выполняют седловидные части (седлосетки) металлического каркаса?", ["Охватывают опорные зубы выше экватора", "Служат ретенционной основой для удержания пластмассового базиса", "Соединяют правую и левую половины протеза", "Заменяют окклюзионные накладки"], 1, "Седлосетки механически удерживают акриловый базис над беззубыми участками альвеолярного гребня."],
+
+    // Билет 12
+    [1, "12", "На каком этапе изготовления бюгельного протеза проводится параллелометрия рабочей модели?", ["После литья каркаса", "После отливки модели из супергипса и до её дублирования", "После постановки искусственных зубов", "На этапе сдачи готового протеза"], 1, "Параллелометрия выполняется на рабочей супергипсовой модели перед блокировкой поднутрений и дублированием."],
+    [1, "12", "Какой клинический этап следует непосредственно после литья, припасовки и полировки металлического каркаса в лаборатории?", ["Снятие функционального оттиска", "Проверка каркаса бюгельного протеза в полости рта", "Загипсовка в кювету", "Дублирование модели"], 1, "Перед постановкой зубов врач обязан проверить точность посадки каркаса и окклюзию в полости рта."],
+    [1, "12", "Из какого класса гипса отливается рабочая модель для бюгельного протеза?", ["Обычный медицинский гипс II класса", "Супергипс III–IV класса", "Строительный алебастр", "Огнеупорный гипс I класса"], 1, "Рабочая модель должна выдерживать многократные измерения в параллелометре и припасовку каркаса, поэтому нужен супергипс III–IV класса."],
+    [1, "12", "На каком этапе происходит замена воскового базиса на акриловую пластмассу?", ["До проверки каркаса во рту", "После проверки восковой конструкции с искусственными зубами в полости рта", "До моделирования каркаса", "Во время дублирования модели"], 1, "Сначала проверяют восковую композицию с зубами во рту, и только потом гипсуют в кювету и полимеризуют пластмассу."],
+
+    // Билет 32
+    [1, "32", "Какова основная биомеханическая задача бюгеля (дуги) в составе каркаса?", ["Удерживать искусственные зубы", "Объединять все части протеза в единую жёсткую конструкцию и перераспределять нагрузку", "Изолировать нёбный торус", "Заменять собой кламмеры"], 1, "Дуга обеспечивает жёсткость каркаса и передаёт жевательное давление с рабочей стороны на балансирующую."],
+    [1, "32", "Что произойдёт, если дуга бюгельного протеза будет изготовлена слишком тонкой и упругой (недостаточно жёсткой)?", ["Улучшится фиксация протеза", "Протез будет пружинить, перегружать опорные зубы и травмировать слизистую", "Уменьшится атрофия костной ткани", "Ускорится адаптация пациента"], 1, "Дуга должна быть абсолютно жёсткой; её деформация нарушает распределение нагрузки и расшатывает опорные зубы."],
+    [1, "32", "Каким способом изготавливают современный бюгель (дугу) для протеза?", ["Методом штамповки из листовой стали", "Методом цельного литья из КХС или титана", "Методом изгибания из ортодонтической проволоки", "Методом горячей полимеризации"], 1, "Цельное литьё обеспечивает монолитность, точность прилегания и отсутствие паяных швов."],
+    [1, "32", "В чём разница между узким и широким значением термина «бюгель» в стоматологии?", ["Узкое — только кламмер, широкое — вся челюсть", "Узкое — главная соединительная дуга каркаса, широкое — весь бюгельный протез целиком", "Узкое — нижняя дуга, широкое — верхняя дуга", "Разницы нет"], 1, "Технически бюгель — это дуга, но в клинической практике так часто называют всю конструкцию."],
+
+    // Билет 35
+    [1, "35", "Какую форму нёбной дуги предпочтительно выбрать на верхней челюсти при выраженном нёбном торусе или сильном рвотном рефлексе?", ["Широкую сплошную пластину", "Кольцевую (передне-заднюю) или подковообразную дугу", "Заднюю дугу прямо по линии «А»", "Узкую проволочную дугу без изоляции"], 1, "Кольцевая или подковообразная дуга позволяет обойти торус и не раздражать рефлексогенную зону мягкого нёба."],
+    [1, "35", "Для чего при планировании бюгельного протеза на верхней челюсти с концевыми дефектами (I и II классы) обязательно включают непрямые фиксаторы?", ["Для улучшения эстетики улыбки", "Для предотвращения опрокидывания (отрыва) дистальных сёдел при откусывании липкой пищи", "Для увеличения веса протеза", "Для изоляции верхнечелюстных бугров"], 1, "Непрямые фиксаторы (накладки/непрерывный кламмер кпереди от кламмерной линии) создают рычаг противодействия опрокидыванию."],
+    [1, "35", "Как должны располагаться непрямые фиксаторы относительно кламмерной линии (оси вращения протеза)?", ["Строго на самой кламмерной линии", "Максимально далеко и перпендикулярно кпереди от кламмерной линии", "Позади кламмерной линии на буграх", "Только с вестибулярной стороны моляров"], 1, "Чем длиннее плечо непрямого фиксатора перпендикулярно оси вращения, тем эффективнее стабилизация."],
+    [1, "35", "Обязательно ли перекрытие верхнечелюстных бугров базисом при двусторонних концевых дефектах (I класс) на верхней челюсти?", ["Нет, бугры всегда оставляют открытыми", "Да, это увеличивает площадь опоры и препятствует дистальному смещению протеза", "Только при наличии рвотного рефлекса", "Только при использовании фарфоровых зубов"], 1, "Перекрытие верхнечелюстных бугров обеспечивает дополнительную стабилизацию и разгрузку альвеолярного гребня."],
+
+    // Билет 38
+    [1, "38", "Какое минимальное расстояние от десневого края до дна полости рта (при поднятом языке) необходимо для размещения стандартной язычной дуги на нижней челюсти?", ["3–4 мм", "Не менее 7–8 мм", "Не менее 15 мм", "2 мм"], 1, "Нужно 3–4 мм отступа от десневого края + 3–4 мм на ширину самой дуги = минимум 7–8 мм."],
+    [1, "38", "Чем заменяют стандартную язычную дугу на нижней челюсти при мелком дне полости рта или высоком прикреплении уздечки языка?", ["Вестибулярной дугой", "Непрерывным кламмером (лингвальной пластинкой) на оральной поверхности передних зубов", "Пластмассовым базисом без металла", "Двумя окклюзионными накладками"], 1, "При дефиците места в подъязычной области используют непрерывный кламмер (лингвальную пластинку) выше зубных бугорков."],
+    [1, "38", "Какие кламмеры предпочтительны на опорных зубах при концевых дефектах нижней челюсти, чтобы снизить дистальный опрокидывающий момент?", ["Только жёсткие гнутые кламмеры", "Кламмеры Роуча (№ 2), обратного действия (№ 4) или система RPI", "Только кольцевые кламмеры № 5", "Амбразурные кламмеры на резцах"], 1, "Эти кламмеры обеспечивают более физиологичную биомеханику при погружении концевого седла."],
+    [1, "38", "До какой анатомической границы должен доходить дистальный край базиса бюгельного протеза на нижней челюсти при концевых дефектах?", ["До середины первого моляра", "До основания нижнечелюстного бугорка (ретромолярного треугольника)", "Перекрывать крылочелюстную складку", "Отступать на 10 мм от последнего зуба"], 1, "Перекрытие основания ретромолярного бугорка стабилизирует концевое седло и защищает от смещения."],
+
+    // Билет 43
+    [1, "43", "К какому осложнению приведёт отсутствие изоляционного зазора под язычной дугой на нижней челюсти?", ["К потере фиксации протеза", "К образованию болезненных пролежней слизистой оболочки при оседании протеза", "К завышению прикуса", "К газовой пористости пластмассы"], 1, "Во время жевания протез микропогружается, и дуга без зазора врезается в тонкую слизистую язычного ската."],
+    [1, "43", "Что произойдёт, если ретенционное плечо кламмера будет расположено выше межевой линии?", ["Протез невозможно будет наложить", "Протез не будет фиксироваться (будет сбрасываться)", "Произойдёт перелом дуги", "Нарушится полимеризация базиса"], 1, "Выше межевой линии находится опорно-стабилизирующая зона; для удержания кончик плеча должен заходить ниже межевой линии."],
+    [1, "43", "Какая ошибка на этапе обработки каркаса приводит к потере пружинящих свойств плеч кламмеров из КХС?", ["Пескоструйная очистка", "Перегрев и чрезмерное истончение плеч при шлифовке", "Промывка в ультразвуковой мойке", "Использование пасты ГОИ"], 1, "Перегрев и истончение нарушают структуру сплава, вызывая остаточную деформацию или поломку кламмера."],
+    [1, "43", "Какова наиболее частая причина балансирования и расшатывания опорных зубов при концевых дефектах?", ["Использование супергипса IV класса", "Снятие обычного анатомического оттиска вместо функционального при податливой слизистой", "Полировка наружной поверхности дуги", "Наличие ограничителя базиса"], 1, "Разница в податливости зубов и слизистой без функционального оттиска создаёт эффект рычага при жевании."],
+
+    // Билет 51
+    [1, "51", "Почему пациенту категорически запрещается «накусывать» бюгельный протез зубами для его посадки?", ["Это вызывает рвотный рефлекс", "Это приводит к деформации и поломке кламмеров и травме пародонта", "Это стирает искусственные зубы", "Это разрушает акриловый базис"], 1, "Протез нужно вводить строго пальцами по пути введения, иначе кламмеры деформируются."],
+    [1, "51", "За сколько часов до визита к врачу на коррекцию пациент должен надеть протез, если он натирает слизистую?", ["Снять за 2 дня и принести в кармане", "Надеть за 3–4 часа до приёма", "Надеть за 5 минут в кресле", "Не снимать 2 недели"], 1, "За 3–4 часа на слизистой образуется чёткий отпечаток (гиперемия), позволяющий врачу точно сошлифовать место травмы."],
+    [1, "51", "Как рекомендуется очищать бюгельный протез в домашних условиях?", ["Кипятить в воде 10 минут ежедневно", "Чистить 2 раза в день мягкой щёткой с неабразивной пастой или мылом над раковиной с водой", "Чистить жёсткой щёткой с содой", "Протирать концентрированным спиртом"], 1, "Абразивы и кипячение портят полировку и базис, а вода в раковине смягчит удар при случайном падении."],
+    [1, "51", "Как часто пациенту с бюгельным протезом рекомендуется проходить профилактический осмотр у стоматолога-ортопеда?", ["Раз в 5 лет", "Каждые 6 месяцев", "Только при поломке каркаса", "Еженедельно"], 1, "Раз в полгода врач оценивает состояние опорных зубов, активацию кламмеров и необходимость перебазировки сёдел."],
+
+    // Билет 67
+    [1, "67", "Какое главное различие в механизме передачи жевательного давления между частичным пластиночным и бюгельным протезами?", ["Пластиночный передаёт на зубы, бюгельный — на слизистую", "Пластиночный — почти 100% на слизистую, бюгельный — смешанно (на опорные зубы и слизистую)", "Оба передают нагрузку одинаково", "Бюгельный передаёт 100% нагрузки на твёрдое нёбо"], 1, "Смешанная передача давления в бюгельном протезе физиологичнее и замедляет атрофию кости."],
+    [1, "67", "Какой тип кламмеров преимущественно используется в пластиночных протезах и в чём их минус по сравнению с бюгельными?", ["Литые опорно-удерживающие; они слишком жёсткие", "Гнутые проволочные удерживающие; они не разгружают слизистую и могут расшатывать зубы", "Телескопические коронки; они слишком дорогие", "Аттачмены; они не держатся в пластмассе"], 1, "Гнутые проволочные кламмеры не имеют окклюзионной накладки и работают только на удержание."],
+    [1, "67", "В какой клинической ситуации частичный съёмный пластиночный протез имеет преимущество перед бюгельным?", ["При наличии 6 устойчивых зубов", "При наличии всего 1–2 оставшихся зубов или как временный иммедиат-протез", "При генерализованном пародонтите I–II степени", "При выраженном рвотном рефлексе"], 1, "При 1–2 оставшихся зубах для бюгельного протеза недостаточно опор, и пластиночный протез проще и целесообразнее."],
+    [1, "67", "Почему адаптация к бюгельному протезу проходит в 2–3 раза быстрее, чем к пластиночному?", ["Он тяжелее и плотнее прижимается", "Он не перекрывает значительную часть твёрдого нёба и подъязычной области", "Он не имеет искусственных зубов", "Он изготавливается из мягкого силикона"], 1, "Компактность каркаса сохраняет дикцию, вкусовую и температурную рецепцию."],
+
+    // ==================== ГРУППА 2 (7 билетов: 2, 5, 10, 13, 19, 30/78, 59) ====================
+    // Билет 2
+    [2, "2", "Какую форму в поперечном сечении должна иметь язычная дуга на нижней челюсти?", ["Острую треугольную", "Полуовальную или полугрушевидную (утолщённую к нижнему краю)", "Квадратную с прямыми углами", "Идеально круглую диаметром 5 мм"], 1, "Полугрушевидная форма с утолщением к низу не травмирует уздечку языка и комфортна для языка."],
+    [2, "2", "Каковы оптимальные размеры (ширина и толщина) язычной дуги на нижней челюсти?", ["Ширина 8–10 мм, толщина 0,5 мм", "Ширина 2,0–4,0 мм, толщина 1,0–2,0 мм", "Ширина 1,0 мм, толщина 3,5 мм", "Ширина 12 мм, толщина 3 мм"], 1, "Ширина 2–4 мм и толщина 1–2 мм обеспечивают необходимую жёсткость без громоздкости."],
+    [2, "2", "На каком минимальном расстоянии от десневого края естественных зубов должна располагаться язычная дуга на нижней челюсти?", ["Вплотную к шейкам зубов", "Не менее 3–4 мм ниже десневого края", "На 10–12 мм ниже десневого края", "На уровне экватора зубов"], 1, "Отступ 3–4 мм предотвращает сдавление маргинальной десны и развитие гингивита."],
+    [2, "2", "Должна ли язычная дуга на нижней челюсти плотно прилегать к слизистой оболочке альвеолярного отростка?", ["Да, без малейшего зазора", "Нет, она должна отстоять от слизистой на 0,5–1,5 мм в зависимости от ската и податливости", "Должна погружаться в слизистую на 0,5 мм", "Зазор нужен только в области резцов"], 1, "На нижней челюсти под дугой всегда создают изоляционный зазор, чтобы исключить пролежни при оседании протеза."],
+
+    // Билет 5
+    [2, "5", "Какова оптимальная величина зазора (изоляции) между язычной дугой и слизистой оболочкой при отвесном (вертикальном) скате нижней челюсти?", ["0 мм (вплотную)", "0,5–0,8 мм", "2,0–2,5 мм", "3,0 мм"], 1, "При отвесном скате достаточно зазора 0,5–0,8 мм (толщина стандартной восковой прокладки)."],
+    [2, "5", "Как располагается плоскость язычной дуги относительно поверхности отвесного ската альвеолярного отростка?", ["Перпендикулярно скату", "Строго параллельно поверхности ската", "Под углом 45° к скату", "В зоне поднутрения у дна полости рта"], 1, "Параллельное расположение с равномерным зазором обеспечивает комфорт и исключает травму."],
+    [2, "5", "К чему приведёт создание слишком большого зазора (более 1,5–2 мм) при отвесном скате?", ["К пролежню слизистой", "К застреванию пищи под дугой и дискомфорту для языка", "К перелому окклюзионных накладок", "К невозможности наложить протез"], 1, "Чрезмерный зазор создаёт ретенционное пространство для пищи и мешает артикуляции языка."],
+    [2, "5", "Какая анатомическая особенность характерна для слизистой оболочки при отвесном скате нижней челюсти?", ["Она очень толстая и подвижная", "Она обычно тонкая, малоподатливая, но без глубоких поднутрений", "Она всегда покрыта экзостозами", "Она перекрывает коронки зубов"], 1, "Тонкая слизистая легко травмируется при отсутствии зазора, но отвесный профиль не требует массивной блокировки."],
+
+    // Билет 10
+    [2, "10", "Каковы стандартные размеры (ширина и толщина) нёбной дуги бюгельного протеза на верхней челюсти?", ["Ширина 2–3 мм, толщина 2 мм", "Ширина 6–10 мм (иногда до 12 мм), толщина 0,8–1,2 мм", "Ширина 20 мм, толщина 3 мм", "Ширина 3 мм, толщина 0,3 мм"], 1, "Уплощённая широкая и тонкая полоса (6–10 × 0,8–1,2 мм) прочна и не мешает языку при речи."],
+    [2, "10", "На какое расстояние кпереди от линии «А» (границы твёрдого и мягкого нёба) должна отступать задняя нёбная дуга?", ["На 1–2 мм", "На 10–12 мм", "Располагаться прямо на мягком нёбе", "На 30 мм (у резцов)"], 1, "Отступ 10–12 мм от линии «А» предотвращает раздражение мягкого нёба и рвотный рефлекс."],
+    [2, "10", "Как поступают с нёбной дугой при наличии выраженного костного выступа (нёбного торуса) по средней линии?", ["Делают дугу толще над торусом", "Изолируют торус на модели фольгой (0,3–0,5 мм) либо обходят его кольцевой/подковообразной дугой", "Стачивают дугу до дыр", "Отказываются от протезирования"], 1, "Тонкая слизистая над торусом при давлении дуги вызывает боль и балансирование протеза, поэтому торус изолируют или обходят."],
+    [2, "10", "На сколько миллиметров нёбная дуга должна отстоять от десневого края естественных зубов верхней челюсти?", ["На 1 мм", "На 4–6 мм", "Касаться шеек зубов", "На 15 мм"], 1, "Отступ 4–6 мм защищает краевой пародонт от сдавления и воспаления."],
+
+    // Билет 13
+    [2, "13", "Какой зазор (изоляцию) необходимо создать под язычной дугой при пологом (наклонном в язычную сторону) скате нижней челюсти?", ["0,2 мм", "1,0–1,5 мм (иногда до 2 мм)", "0 мм (вплотную)", "4,0 мм"], 1, "При пологом скате вертикальное погружение протеза приближает дугу к наклонной слизистой, поэтому зазор увеличивают до 1,0–1,5 мм."],
+    [2, "13", "Почему при пологом скате недостаточный зазор (0,5 мм) является критической ошибкой?", ["Дуга будет мешать смыканию зубов", "При жевательном оседании сёдел дуга сместится вниз и врежется в наклонную слизистую", "Под дугу будет попадать воздух", "Каркас не отольётся из металла"], 1, "Из-за наклона стенки расстояние от дуги до слизистой при вертикальном смещении вниз резко сокращается."],
+    [2, "13", "Как корректируют высоту расположения дуги при пологом скате нижней челюсти?", ["Опускают максимально вниз на дно полости рта", "Располагают несколько выше (ближе к зубам, сохраняя отступ 3–4 мм от десны)", "Переносят на вестибулярную сторону", "Увеличивают толщину дуги до 4 мм"], 1, "Более высокое расположение (с соблюдением отступа от десны) помогает избежать травмы дна полости рта."],
+    [2, "13", "От какого дополнительного фактора, помимо угла пологого ската, зависит выбор величины зазора (1,0 или 1,5 мм)?", ["От цвета искусственных зубов", "От степени податливости слизистой оболочки беззубых альвеолярных гребней", "От возраста пациента", "От материала оттискной ложки"], 1, "Чем выше податливость слизистой под сёдлами, тем глубже оседает протез при жевании и тем больше нужен зазор."],
+
+    // Билет 19
+    [2, "19", "Что представляет собой ограничитель базиса в каркасе бюгельного протеза?", ["Пластиковый винт на дуге", "Литой металлический уступ (ступенька) высотой 0,8–1,0 мм на границе дуги и седлосетки", "Резиновая прокладка под кламмером", "Проволочная петля на конце седла"], 1, "Ограничитель базиса — это чёткий металлический уступ на стыке дуги/ответвления и седлосетки."],
+    [2, "19", "Какую главную технологическую и клиническую роль играет ограничитель базиса?", ["Удерживает протез на зубах", "Формирует ровный стык «встык» между металлом и пластмассой, защищая край базиса от сколов и наплывов", "Изолирует нёбный торус", "Служит местом крепления литников"], 1, "Без ограничителя пластмасса ложится тонким слоем на металл, быстро откалывается и накапливает налёт."],
+    [2, "19", "На каком этапе лабораторного производства формируется ограничитель базиса?", ["При полировке готового протеза", "На этапе подготовки модели (в восковой изоляции) и моделирования воскового каркаса", "При постановке искусственных зубов", "При замешивании пластмассы «Фторакс»"], 1, "Уступ закладывают в изоляцию на модели и точно моделируют в воске перед литьём каркаса."],
+    [2, "19", "Что произойдёт с пластмассовым базисом, если на каркасе отсутствует ограничитель базиса?", ["Пластмасса не полимеризуется", "Образуются тонкие наплывы пластмассы на дугу, которые будут отслаиваться и пигментироваться", "Протез станет тяжелее в 2 раза", "Сломается дуга"], 1, "Тонкий «перьевой» край акрила не обладает прочностью и быстро отходит от металла."],
+
+    // Билет 30/78
+    [2, "30/78", "Какова главная анатомическая особенность грушевидного (нависающего) язычного ската нижней челюсти?", ["Он абсолютно плоский", "Выпуклая верхняя часть и выраженное поднутрение в нижней трети у дна полости рта", "Отсутствие слизистой оболочки", "Наклон в вестибулярную сторону"], 1, "Грушевидный скат образует костное поднутрение в нижней части."],
+    [2, "30/78", "На каком уровне следует располагать язычную дугу при грушевидном скате?", ["В самой глубине нижнего поднутрения", "На уровне наиболее выступающей части (экватора) ската, отступая 3–4 мм от десны", "На уровне режущих краёв зубов", "Под уздечкой языка"], 1, "Дуга должна лежать на экваторе ската; опускать её в поднутрение нельзя."],
+    [2, "30/78", "Какая обязательная лабораторная манипуляция выполняется на рабочей модели при грушевидном скате перед дублированием?", ["Сошлифовывание гипса в зоне экватора", "Блокировка нижнего поднутрения изоляционным воском вертикально вниз от экватора", "Покрытие модели вазелином", "Увеличение толщины дуги до 3 мм"], 1, "Блокировка поднутрения воском обеспечивает свободное наложение каркаса по пути введения."],
+    [2, "30/78", "Какова рекомендуемая величина изоляционного зазора между дугой и экватором грушевидного ската?", ["0 мм", "0,5–0,8 мм", "2,5–3,0 мм", "4,0 мм"], 1, "Зазор 0,5–0,8 мм на уровне экватора достаточен для профилактики травмы слизистой."],
+
+    // Билет 59
+    [2, "59", "На каком расстоянии от слизистой оболочки беззубого альвеолярного гребня должна располагаться металлическая седлосетка?", ["Плотно касаться слизистой (0 мм)", "Отстоять на 0,5–1,0 мм", "Отстоять на 3,0–4,0 мм", "Погружаться в слизистую"], 1, "Зазор 0,5–1,0 мм позволяет пластмассе полностью обволакивать сетку со стороны десны."],
+    [2, "59", "Какую часть длины беззубого дефекта (концевого седла) должна занимать металлическая седлосетка?", ["100% с выходом за край базиса", "Примерно 2/3 длины дефекта (не доходя 3–5 мм до дистального края)", "Только 1/4 длины", "Только под одним зубом"], 1, "Отступ 3–5 мм от края базиса позволяет при необходимости укоротить или перебазировать пластмассу."],
+    [2, "59", "Для чего в восковой изоляции под седлосетку на рабочей модели вырезают небольшие «окошки» (2×2 мм) на конце седла?", ["Для экономии воска", "Для создания металлических стоп-упоров, не дающих каркасу смещаться при паковке пластмассы", "Для оттока слюны", "Для крепления литников"], 1, "Стоп-упоры фиксируют каркас на гипсовой модели при прессовании пластмассы в кювете."],
+    [2, "59", "К чему приведёт отсутствие изоляционной прокладки под седлосеткой?", ["К улучшению прочности базиса", "К обнажению металла со стороны слизистой и невозможности коррекции/перебазировки базиса", "К поломке кламмеров", "К усадке КХС"], 1, "Если сетка лежит прямо на слизистой, пластмасса под неё не затечёт, что приведёт к травме и невозможности коррекции."],
+
+    // ==================== ГРУППА 3 (8 билетов: 15, 18, 21, 24, 27, 29, 46/71, 53) ====================
+    // Билет 15
+    [3, "15", "Сколько базовых типов опорно-удерживающих кламмеров включает классическая система Нея (Ney)?", ["3 типа", "5 типов", "7 типов", "10 типов"], 1, "Система Нея состоит из 5 стандартизированных типов кламмеров (№ 1–5)."],
+    [3, "15", "Где располагаются стабилизирующая и ретенционная части плеча кламмера Нея относительно межевой линии?", ["Обе части выше межевой линии", "Стабилизирующая — выше межевой линии, ретенционная — ниже (в зоне поднутрения)", "Стабилизирующая — ниже, ретенционная — выше", "Обе части строго на десневом крае"], 1, "Жёсткая часть выше экватора стабилизирует протез, а упругий кончик ниже экватора удерживает его от сбрасывания."],
+    [3, "15", "От какого главного диагностического параметра зависит выбор номера кламмера системы Нея?", ["От возраста пациента", "От топографии (типа) межевой линии на опорном зубе", "От цвета искусственных зубов", "От вида огнеупорной массы"], 1, "Каждый из 5 кламмеров Нея разработан под определённый тип прохождения межевой линии."],
+    [3, "15", "Какая часть кламмера Нея располагается на контактной поверхности опорного зуба в области межевой линии?", ["Окклюзионная накладка", "Тело кламмера", "Ретенционное окончание", "Ограничитель базиса"], 1, "Тело кламмера соединяет накладку, плечи и отросток на апроксимальной поверхности зуба."],
+
+    // Билет 18
+    [3, "18", "Как называется кламмер № 1 системы Нея и какова его конструкция?", ["Расщеплённый кламмер Роуча", "Двуплечий кламмер Аккера (одна окклюзионная накладка и два жёстко-упругих плеча)", "Кольцевой кламмер с двумя накладками", "Кламмер обратного действия"], 1, "Кламмер № 1 — классический кламмер Аккера с накладкой и двумя симметричными плечами."],
+    [3, "18", "При каком типе межевой линии показан кламмер № 1 системы Нея?", ["При 1-м типе (высоко со стороны дефекта и низко на противоположной стороне)", "При 2-м типе (низко со стороны дефекта)", "Только при полном отсутствии экватора", "При 3-м атипичном типе"], 0, "1-й тип межевой линии идеально подходит для классического кламмера Аккера."],
+    [3, "18", "На какую глубину поднутрения обычно заходит ретенционный кончик плеча кламмера № 1 из КХС?", ["0,05 мм", "0,25–0,50 мм", "1,5–2,0 мм", "3,0 мм"], 1, "Для жёсткого КХС оптимальная глубина ретенции составляет 0,25–0,50 мм."],
+    [3, "18", "При каких дефектах зубного ряда кламмер № 1 системы Нея обеспечивает наилучшую биомеханику?", ["Преимущественно при включённых дефектах на устойчивых молярах и премолярах", "Только на одиночно стоящих резцах", "Только при выраженном язычном наклоне моляра", "При отсутствии всех опорных зубов"], 0, "Кламмер Аккера даёт отличную фиксацию и стабилизацию при включённых дефектах."],
+
+    // Билет 21
+    [3, "21", "Как называется кламмер № 2 системы Нея и откуда отходят его ретенционные плечи?", ["Кламмер Аккера; от окклюзионной накладки", "Расщеплённый кламмер Роуча; два Т-образных плеча отходят непосредственно от седла каркаса", "Кольцевой кламмер; от дуги", "Амбразурный кламмер; от соседнего зуба"], 1, "У кламмера Роуча длинные расщеплённые Т-образные плечи подходят к поднутрениям со стороны десны (от седла)."],
+    [3, "21", "При каком типе межевой линии показан кламмер № 2 системы Нея?", ["При 1-м типе", "При 2-м типе (межевая линия проходит низко со стороны дефекта и высоко на противоположной стороне)", "При горизонтальной линии на уровне жевательной поверхности", "При отсутствии поднутрений"], 1, "2-й тип межевой линии создаёт глубокие поднутрения рядом с дефектом, куда легко входят пружинящие плечи Роуча."],
+    [3, "21", "Каково главное биомеханическое достоинство кламмера № 2 при концевых дефектах?", ["Максимальная жёсткость", "Высокая эластичность длинных плеч, снижающая опрокидывающую нагрузку на опорный зуб", "Наличие двух окклюзионных накладок", "Полный охват зуба на 360°"], 1, "Длинные расщеплённые плечи хорошо пружинят и меньше расшатывают опорный зуб при оседании седла."],
+    [3, "21", "Какой недостаток характерен для кламмера № 2 системы Нея?", ["Слишком высокая жёсткость", "Относительно слабая боковая стабилизация и риск застревания пищи под длинными плечами", "Невозможность отливки из КХС", "Отсутствие окклюзионной накладки"], 1, "Из-за отсутствия жёстких стабилизирующих плеч выше экватора боковая стабилизация у него ниже, чем у № 1."],
+
+    // Билет 24
+    [3, "24", "Из каких элементов состоит комбинированный кламмер № 3 системы Нея?", ["Из двух Т-образных плеч Роуча", "Из окклюзионной накладки, одного жёстко-упругого плеча Аккера и одного Т-образного плеча Роуча", "Из двух окклюзионных накладок и кольцевого плеча", "Из одного плеча обратного действия"], 1, "Кламмер № 3 объединяет преимущества № 1 (стабилизация) и № 2 (эластичная ретенция)."],
+    [3, "24", "При каком типе межевой линии применяется кламмер № 3 системы Нея?", ["При 1-м типе", "При 2-м типе", "При 3-м (атипичном/диагональном) типе, когда на одной стороне зуба линия как при 1-м типе, а на другой — как при 2-м", "Только на верхних резцах"], 2, "Диагональное прохождение межевой линии возникает при вестибулярном или оральном наклоне зуба."],
+    [3, "24", "На каких зубах чаще всего возникает необходимость применения кламмера № 3?", ["На строго вертикальных резцах", "На сильно наклоненных в щёчную или язычную сторону молярах и премолярах", "На молочных зубах", "На корнях со штифтами"], 1, "Наклон боковых зубов формирует разную высоту межевой линии с вестибулярной и оральной сторон."],
+    [3, "24", "Какую функцию выполняет плечо Аккера в составе кламмера № 3?", ["Только эстетическую", "Обеспечивает жёсткую стабилизацию и противодействует боковому смещению", "Заменяет собой дугу", "Передаёт давление на слизистую"], 1, "Жёсткая часть плеча Аккера компенсирует слабую боковую стабилизацию плеча Роуча."],
+
+    // Билет 27
+    [3, "27", "Как называется кламмер № 4 системы Нея?", ["Кольцевой кламмер", "Кламмер обратного (заднего) действия", "Амбразурный кламмер", "Расщеплённый кламмер"], 1, "Кламмер № 4 — одноплечий кламмер обратного (заднего) действия."],
+    [3, "27", "На каких зубах и при каких дефектах чаще всего применяют кламмер № 4?", ["На одиночно стоящих или наклоненных премолярах и клыках при концевых дефектах", "Только на третьих молярах", "На центральных резцах при IV классе", "На двух соседних интактных молярах"], 0, "Он оптимален для премоляров и клыков, ограничивающих концевой дефект."],
+    [3, "27", "Как проходит плечо кламмера № 4 вокруг опорного зуба?", ["Охватывает только вестибулярную сторону на 90°", "Берёт начало от каркаса/накладки, огибает одну поверхность (обычно оральную) и переходит на противоположную в ретенционную зону", "Подходит снизу от седла Т-образно", "Имеет две накладки и контрфорс"], 1, "Длинное одностороннее плечо огибает коронку, обеспечивая эластичность и уменьшая вывихивающий момент."],
+    [3, "27", "Почему кламмер № 4 выгоден с точки зрения биомеханики при концевых дефектах нижней челюсти?", ["Он жёстко блокирует зуб", "Он снижает дистальное (вывихивающее) действие на опорный премоляр/клык при оседании седла", "Он не требует окклюзионной накладки", "Он полностью скрыт под десной"], 1, "Обратное действие перераспределяет нагрузку так, что зуб меньше наклоняется в сторону дефекта."],
+
+    // Билет 29
+    [3, "29", "Сколько окклюзионных накладок имеет кольцевой кламмер № 5 системы Нея?", ["Ни одной", "Одну", "Две (мезиальную и дистальную)", "Три"], 2, "Две окклюзионные накладки — обязательная особенность кольцевого кламмера № 5."],
+    [3, "29", "На каких зубах показан кламмер № 5 системы Нея?", ["На нижних резцах", "На одиночно стоящих, наклоненных в сторону дефекта молярах", "На клыках верхней челюсти", "На первых премолярах"], 1, "Одиночно стоящие наклоненные моляры (чаще мезиально-язычный наклон на н/ч) — прямое показание для № 5."],
+    [3, "29", "Зачем кольцевому кламмеру № 5 необходимо дополнительное усиливающее ответвление (контрфорс)?", ["Для эстетики", "Для придания жёсткости длинному плечу и предотвращения его деформации", "Для крепления искусственных зубов", "Для изоляции десны"], 1, "Длинное плечо (более 270° охвата) без контрфорса легко разгибается при эксплуатации."],
+    [3, "29", "Какую биомеханическую задачу решают две окклюзионные накладки в кламмере № 5?", ["Увеличивают вес протеза", "Предотвращают дальнейший наклон (опрокидывание) одиночного моляра в сторону дефекта", "Заменяют ретенционное плечо", "Повышают высоту прикуса"], 1, "Опора с двух сторон жевательной поверхности направляет нагрузку строго вертикально по оси зуба."],
+
+    // Билет 46/71
+    [3, "46/71", "Где располагается многозвеньевой (непрерывный) кламмер на передних зубах нижней челюсти?", ["На десневом крае", "На оральной поверхности зубов выше зубного бугорка (экватора)", "На режущих краях", "С вестибулярной стороны у шейки"], 1, "Расположение выше зубного бугорка предотвращает соскальзывание кламмера на десну."],
+    [3, "46/71", "Какую роль выполняет многозвеньевой кламмер при двусторонних концевых дефектах (I класс по Кеннеди)?", ["Только декоративную", "Функцию непрямого фиксатора (опрокидывающего упора) и шинирования", "Заменяет седлосетки", "Удерживает искусственные моляры"], 1, "Он препятствует отрыву дистальных сёдел и равномерно распределяет нагрузку на передние зубы."],
+    [3, "46/71", "Какие элементы обязательно располагают на концах многозвеньевого кламмера (на клыках или премолярах)?", ["Ограничители базиса", "Окклюзионные накладки или когтевидные отростки", "Т-образные плечи", "Литники"], 1, "Без концевых упоров/накладок многозвеньевой кламмер будет сползать на десну и выталкивать передние зубы вперёд."],
+    [3, "46/71", "Каковы оптимальные размеры (ширина и толщина) ленты многозвеньевого кламмера из КХС?", ["Ширина 5 мм, толщина 2 мм", "Ширина 1,5–2,0 мм, толщина 0,6–0,8 мм", "Ширина 0,3 мм, толщина 0,2 мм", "Ширина 8 мм, толщина 1,5 мм"], 1, "Такие размеры обеспечивают прочность шинирования при минимальном дискомфорте для языка."],
+
+    // Билет 53
+    [3, "53", "Из каких элементов состоит амбразурный кламмер (двойной кламмер Бонвиля)?", ["Из одного плеча и одной накладки", "Из двух соединённых кламмеров Аккера (две смежные накладки, два вестибулярных и два оральных плеча)", "Из двух кольцевых кламмеров", "Из многозвеньевого кламмера и дуги"], 1, "Кламмер Бонвиля охватывает два соседних интактных зуба через межзубную амбразуру."],
+    [3, "53", "При каком классе дефектов по Кеннеди чаще всего применяют амбразурный кламмер на противоположной (интактной) стороне челюсти?", ["При I классе", "При II классе (односторонний концевой дефект)", "При IV классе", "При полном отсутствии зубов"], 1, "На здоровой стороне при одностороннем дефекте амбразурный кламмер даёт надёжную поперечную стабилизацию."],
+    [3, "53", "Какая обязательная клиническая подготовка зубов требуется перед изготовлением амбразурного кламмера?", ["Депульпирование обоих зубов", "Сошлифовывание небольшого ложа в области окклюзионной амбразуры, чтобы тело кламмера не завышало прикус", "Покрытие зубов пластмассой", "Удаление одного из зубов"], 1, "Перемычка кламмера проходит через межзубной контакт, поэтому без создания ложа она будет мешать смыканию."],
+    [3, "53", "Между какими зубами чаще всего располагают амбразурный кламмер Бонвиля?", ["Между центральными резцами", "Между вторым премоляром и первым моляром (или двумя премолярами)", "Между клыком и боковым резцом", "На одиночном зубе мудрости"], 1, "Эти зубы обладают мощным пародонтом и достаточной высотой коронок для двойного охвата."],
+
+    // ==================== ГРУППА 4 (4 билета: 48, 52, 54, 75) ====================
+    // Билет 48
+    [4, "48", "Что является главной целью проведения параллелометрии рабочей модели?", ["Определение цвета зубов", "Выбор пути введения протеза, разметка межевой линии и измерение глубины поднутрений", "Определение центральной окклюзии", "Полировка каркаса"], 1, "Параллелометрия задаёт всю биомеханику фиксации и беспрепятственного наложения протеза."],
+    [4, "48", "На какие две функциональные зоны межевая линия (клинический экватор) делит коронку опорного зуба?", ["На вестибулярную и оральную", "На верхнюю (окклюзионную, стабилизирующую) и нижнюю (пришеечную, ретенционную)", "На мезиальную и дистальную", "На эмалевую и дентинную"], 1, "Выше межевой линии лежит жёсткая часть плеча, ниже — упругий ретенционный кончик."],
+    [4, "48", "Какие стандартные размеры калибров используются в параллелометрии для измерения глубины поднутрения?", ["1,0; 2,0; 3,0 мм", "0,25; 0,50; 0,75 мм", "0,01; 0,05; 0,10 мм", "5,0; 10,0 мм"], 1, "Стандартный набор калибров имеет выступы 0,25 мм, 0,50 мм и 0,75 мм."],
+    [4, "48", "Почему межевую линию называют «клиническим», а не «анатомическим» экватором зуба?", ["Потому что её рисует врач во рту", "Потому что её положение меняется в зависимости от наклона модели (пути введения протеза)", "Потому что она всегда проходит по десне", "Потому что она есть только на искусственных зубах"], 1, "Анатомический экватор постоянен для зуба, а межевая линия зависит от выбранного угла наклона столика параллелометра."],
+
+    // Билет 52
+    [4, "52", "При каком положении опорных зубов применяется произвольный метод параллелометрии?", ["При веерообразном наклоне всех зубов более 25°", "При небольшом числе опорных зубов (2–3) и их параллельном или почти вертикальном расположении", "Только при полном отсутствии зубов", "Только при перекрёстном прикусе"], 1, "Произвольный метод эффективен, когда оси опорных зубов практически параллельны."],
+    [4, "52", "Как устанавливают рабочую модель на столике параллелометра при произвольном методе?", ["Под углом 45° вперёд", "Строго горизонтально (окклюзионная плоскость перпендикулярна анализирующему стержню)", "Вертикально", "Под углом 30° вбок"], 1, "При нулевом наклоне столика окклюзионная плоскость параллельна основанию прибора."],
+    [4, "52", "Что должен сделать зубной техник, если при произвольном методе на одном из опорных зубов полностью отсутствует ретенционная зона?", ["Отказаться от кламмера на этом зубе", "Перейти к методу выбора наклона модели (например, по Березовскому)", "Спилить зуб на модели", "Увеличить толщину дуги"], 1, "Если горизонтальное положение не даёт нужных поднутрений, модель наклоняют."],
+    [4, "52", "Какой насадкой параллелометра непосредственно вычерчивают межевую линию после оценки поднутрений?", ["Калибром 0,75 мм", "Графитовым грифелем", "Восковым ножом", "Карборундовой головкой"], 1, "Боковой поверхностью графитового грифеля обводят каждый опорный зуб по периметру."],
+
+    // Билет 54
+    [4, "54", "Как иначе называется метод параллелометрии по Березовскому?", ["Произвольный метод", "Метод выбора среднего наклона модели", "Метод функциональных проб", "Метод слепого подбора"], 1, "Метод Березовского позволяет найти усреднённый путь введения при разнонаправленном наклоне зубов."],
+    [4, "54", "В какой клинической ситуации показан метод параллелометрии по Березовскому?", ["При идеально ровных вертикальных зубах", "При выраженном и разнонаправленном наклоне нескольких опорных зубов", "При наличии только одного зуба", "При изготовлении пластиночного протеза"], 1, "Когда зубы наклонены в разные стороны, горизонтальная установка не даёт общего пути введения."],
+    [4, "54", "В чём заключается геометрическая суть метода по Березовскому?", ["Выбор наклона по самому здоровому зубу", "Усреднение (по биссектрисе угла) продольных осей всех наклоненных опорных зубов в сагиттальной и трансверзальной плоскостях", "Установка модели строго под 90°", "Срезание поднутрений бором во рту"], 1, "Среднее положение столика равномерно распределяет поднутрения между всеми опорными зубами."],
+    [4, "54", "Куда наносят вспомогательные отметки продольных осей зубов при выполнении метода по Березовскому?", ["На жевательную поверхность антагонистов", "На боковую поверхность цоколя гипсовой модели", "На восковой валик", "На основание параллелометра"], 1, "Проекции осей отмечают на цоколе модели, чтобы вычислить и выставить средний угол наклона."],
+
+    // Билет 75
+    [4, "75", "На каком геометрическом принципе основана работа любого параллелометра?", ["На теореме Пифагора", "На параллельности всех перпендикуляров, опущенных к одной плоскости", "На законе Архимеда", "На принципе центробежной силы"], 1, "Все вертикальные линии, проведённые шпинделем, строго параллельны друг другу."],
+    [4, "75", "Какой узел параллелометра позволяет наклонять рабочую модель под любым углом и жёстко фиксировать её?", ["Горизонтальное основание", "Столик для модели на шаровом шарнире с зажимным винтом", "Вертикальная стойка", "Цанговый зажим"], 1, "Шаровой шарнир столика обеспечивает свободу наклона в сагиттальной и трансверзальной плоскостях."],
+    [4, "75", "Для какой операции предназначена насадка параллелометра «восковой нож (шабер)»?", ["Для вычерчивания межевой линии", "Для срезания излишков блокировочного воска строго параллельно выбранному пути введения", "Для измерения глубины поднутрения", "Для полировки каркаса"], 1, "Нож-шабер формирует параллельные стенки на заблокированных воском поднутрениях перед дублированием."],
+    [4, "75", "Какая насадка используется на самом первом этапе параллелометрии для предварительной оценки наклона зубов?", ["Калибр 0,25 мм", "Анализирующий (диагностический) цилиндрический стержень", "Восковой нож", "Алмазный бор"], 1, "Гладкий анализирующий стержень позволяет оценить оси зубов и наличие поднутрений до нанесения графита."],
+
+    // ==================== ГРУППА 5 (10 билетов: 26, 28/77, 31, 34, 37, 47, 58, 61, 72, 76) ====================
+    // Билет 26
+    [5, "26", "Какое свойство оттискной массы является критически важным при снятии рабочего оттиска для бюгельного протеза с наклоненными опорными зубами?", ["Высокая хрупкость", "Высокая эластичность и упругое восстановление при выведении из поднутрений без остаточной деформации", "Растворимость в слюне", "Температура плавления 90 °C"], 1, "Без высокого упругого восстановления оттиск деформируется при прохождении экваторов зубов."],
+    [5, "26", "Каково оптимальное время структурирования (затвердевания) качественной оттискной массы в полости рта?", ["10–15 секунд", "2–4 минуты", "15–20 минут", "30 минут"], 1, "2–4 минуты позволяют врачу спокойно ввести ложку и не утомляют пациента."],
+    [5, "26", "Почему оттискная масса не должна химически взаимодействовать с гипсом?", ["Чтобы гипс не изменил цвет", "Чтобы не нарушалась кристаллизация и поверхностная твёрдость супергипса рабочей модели", "Чтобы модель быстрее рассыпалась", "Чтобы уменьшить вес модели"], 1, "Химическая несовместимость делает поверхность гипсовой модели рыхлой и неточной."],
+    [5, "26", "Какое требование к оттискным массам важно с точки зрения инфекционной безопасности в клинике?", ["Возможность кипячения при 100 °C", "Устойчивость к дезинфицирующим растворам без потери точности и усадки", "Наличие антибиотиков в составе", "Однократное растворение в воде"], 1, "Оттиск обязательно дезинфицируют перед передачей в лабораторию, и он не должен набухать или усаживаться."],
+
+    // Билет 28/77
+    [5, "28/77", "Какое химическое соединение образуется при смешивании основной и катализаторной паст цинкоксидэвгеноловых масс (например, «Репин»)?", ["Сульфат кальция", "Нерастворимый эвгенолят цинка", "Полиметилметакрилат", "Силикат натрия"], 1, "Реакция между окисью цинка и эвгенолом образует твёрдый эвгенолят цинка."],
+    [5, "28/77", "Почему материалы на основе окиси цинка и эвгенола НЕЛЬЗЯ использовать для снятия полного оттиска при наличии естественных зубов с поднутрениями?", ["Они слишком долго застывают", "После затвердевания они жёсткие и хрупкие (неэластичные) — сломаются при выведении", "Они растворяют эмаль", "Они дают усадку 10%"], 1, "Отсутствие эластичности ограничивает их применение зонами без поднутрений."],
+    [5, "28/77", "Где именно в бюгельном протезировании оправдано применение цинкоксидэвгеноловых паст?", ["Для оттиска с наклоненных моляров", "Для получения функциональных разгружающих оттисков с беззубых альвеолярных гребней (в комбинированном оттиске)", "Для дублирования гипсовой модели", "Для фиксации центральной окклюзии"], 1, "Высокая текучесть и точность идеальны для мукостатического отображения беззубой слизистой."],
+    [5, "28/77", "Какое вещество выступает ускорителем твердения в катализаторной пасте цинкоксидэвгеноловых масс?", ["Гидрохинон", "Ацетат цинка", "Перекись бензоила", "Поваренная соль"], 1, "Ацетат цинка ускоряет реакцию образования эвгенолята цинка."],
+
+    // Билет 31
+    [5, "31", "К какой химической группе оттискных материалов относятся альгинаты («Упин», «Стомальгин»)?", ["Термопластические массы", "Необратимые эластичные гидроколлоиды", "А-силиконы", "Цинкоксидэвгеноловые пасты"], 1, "Альгинаты образуют необратимый эластичный гель на водной основе."],
+    [5, "31", "Что такое «синерезис» альгинатного оттиска и к чему он приводит?", ["Нагревание оттиска", "Выделение воды на поверхность и объёмная усадка оттиска на воздухе", "Увеличение прочности оттиска", "Окрашивание гипса"], 1, "Из-за синерезиса альгинатный оттиск быстро теряет точность при хранении на воздухе."],
+    [5, "31", "В какой максимальный срок после выведения из полости рта необходимо отлить гипсовую модель по альгинатному оттиску?", ["В течение 10–15 минут", "Через 24 часа", "Через 3 дня", "Срок не ограничен"], 0, "Немедленная отливка (10–15 минут) предотвращает деформацию из-за синерезиса или набухания."],
+    [5, "31", "Какое вещество выступает сшивающим агентом (реактором), переводящим растворимый альгинат натрия в нерастворимый гель?", ["Окись цинка", "Сульфат кальция", "Фосфат натрия", "Этиловый спирт"], 1, "Ионы кальция из сульфата кальция сшивают цепи альгиновой кислоты в эластичный гель альгината кальция."],
+
+    // Билет 34
+    [5, "34", "В чём главная биомеханическая причина необходимости функционального оттиска при концевых дефектах (I и II классы по Кеннеди)?", ["Невозможность снять оттиск стандартной ложкой", "Большая разница в податливости между периодонтом опорных зубов (0,05–0,1 мм) и слизистой гребня (0,5–2,0 мм)", "Слишком высокая твёрдость КХС", "Наличие рвотного рефлекса"], 1, "Функциональный оттиск компенсирует разницу податливости, предотвращая перегрузку опорных зубов."],
+    [5, "34", "С помощью каких функциональных проб оформляют границы индивидуальной ложки при получении функционального оттиска?", ["Проб Нея", "Функциональных проб Гербста", "Проб Березовского", "Проб Аккера"], 1, "Пробы Гербста (глотание, вытягивание губ, движения языком) точно оформляют подвижную переходную складку."],
+    [5, "34", "В чём суть комбинированного функционального оттиска с использованием готового каркаса бюгельного протеза (по Мак-Кракену / Эпплгейту)?", ["Оттиск снимают до изготовления каркаса", "На седлосетках каркаса делают индивидуальные ложки, снимают функциональный оттиск под давлением на сёдла, а затем общий оттиск поверх каркаса", "Каркас заливают гипсом во рту", "Используют только термопластический стенс"], 1, "Это позволяет зафиксировать слизистую в состоянии функциональной нагрузки при точной посадке каркаса на зубах."],
+    [5, "34", "Какое преимущество даёт дифференцированный функциональный оттиск в области концевых сёдел?", ["Увеличивает усадку пластмассы", "Обеспечивает равномерное распределение давления между зубами и беззубым альвеолярным гребнем", "Исключает необходимость в кламмерах", "Уменьшает толщину дуги"], 1, "Протез не балансирует и не вывихивает крайние опорные зубы."],
+
+    // Билет 37
+    [5, "37", "Для чего на диагностической модели перед изготовлением индивидуальной ложки зубы и поднутрения покрывают слоем базисного воска толщиной 1,5–2 мм?", ["Для красоты", "Для создания равномерного пространства под оттискной материал и свободного выведения ложки", "Чтобы пластмасса прилипла к модели", "Чтобы уменьшить размер ложки"], 1, "Восковая прокладка резервирует оптимальную толщину для эластичной оттискной массы."],
+    [5, "37", "Зачем в восковой прокладке над 3–4 зубами вырезают небольшие окошки перед формовкой индивидуальной ложки?", ["Для экономии воска", "Для создания окклюзионных стоп-упоров, не дающих ложке продавить оттискную массу до зубов", "Для оттока слюны", "Для крепления ручки"], 1, "Стоп-упоры центрируют ложку и гарантируют равномерную толщину оттискного слоя."],
+    [5, "37", "Зачем готовую индивидуальную ложку перфорируют бором перед снятием оттиска альгинатной или силиконовой массой?", ["Для уменьшения веса ложки", "Для надёжной механической ретенции оттискного материала в ложке", "Для вентиляции", "Чтобы масса быстрее застыла"], 1, "Перфорации предотвращают отрыв оттискной массы от ложки при выведении из поднутрений."],
+    [5, "37", "Как должны проходить границы индивидуальной ложки в области уздечек губ, языка и щёчных тяжей?", ["Перекрывать их на 5 мм", "Свободно обходить их (выемки), чтобы не травмировать и не смещать ложку при функции", "Располагаться только на зубах", "Заходить на мягкое нёбо"], 1, "Освобождение уздечек и тяжей обязательно для точного отображения клапанной зоны."],
+
+    // Билет 47
+    [5, "47", "Какие две основные группы входят в классификацию эластичных оттискных материалов?", ["Гипсовые и восковые", "Гидроколлоидные (обратимые и необратимые) и эластомерные (силиконы, тиоколы, полиэфиры)", "Термопластические и цинкоксидэвгеноловые", "Акриловые и композитные"], 1, "Эластичные массы делятся на гидроколлоиды и синтетические эластомеры."],
+    [5, "47", "Какие материалы считаются «золотым стандартом» для получения рабочих оттисков под бюгельные протезы?", ["Альгинаты и стенс", "А-силиконы и полиэфиры", "Медицинский гипс", "Цинкоксидэвгеноловые пасты"], 1, "А-силиконы и полиэфиры обладают высочайшей точностью, упругим восстановлением (~99,8%) и почти нулевой усадкой."],
+    [5, "47", "Где в технологии бюгельного протезирования преимущественно применяются обратимые гидроколлоиды («Гелин»)?", ["Для снятия функционального оттиска", "Для дублирования рабочей гипсовой модели в лаборатории", "Для фиксации центральной окклюзии", "Для изготовления индивидуальных ложек"], 1, "Обратимые агаровые гидроколлоиды идеальны для лабораторного дублирования моделей."],
+    [5, "47", "Какой показатель характеризует способность эластичного оттиска вернуться к исходной форме после прохождения экватора зуба?", ["Зольность", "Упругое восстановление (в %)", "Твёрдость по Бринеллю", "Температура плавления"], 1, "Чем ближе упругое восстановление к 100%, тем меньше остаточная деформация оттиска."],
+
+    // Билет 58
+    [5, "58", "Какое вещество придаёт катализаторной пасте классических тиоколовых (полисульфидных) масс характерный коричневый цвет и свойство пачкать одежду?", ["Окись титана", "Двуокись свинца (PbO2)", "Перекись бензоила", "Сульфат кальция"], 1, "Двуокись свинца служит катализатором поликонденсации полисульфидного каучука."],
+    [5, "58", "Какова главная причина характерного неприятного запаха тиоколовых оттискных масс?", ["Наличие эвгенола", "Наличие серы (меркаптановых SH-групп) в составе", "Наличие мономера ММА", "Наличие агар-агара"], 1, "Полисульфиды содержат сернистые соединения, дающие специфический запах."],
+    [5, "58", "Каково среднее время структурирования (затвердевания) тиоколовых масс в полости рта?", ["1–2 минуты", "6–10 минут", "20 минут", "30 секунд"], 1, "Длительное время твердения (6–10 минут) является одним из клинических минусов тиоколов."],
+    [5, "58", "В какой срок рекомендуется отливать модель по тиоколовому оттиску из-за побочного выделения воды при поликонденсации?", ["В течение 1 часа", "Через 7 дней", "Через месяц", "Сразу в течение 10 секунд"], 0, "Отливка в течение 1 часа минимизирует усадку (0,1–0,2%)."],
+
+    // Билет 61
+    [5, "61", "Каков физико-химический механизм затвердевания термопластических оттискных масс («Стенс», «Ортокор»)?", ["Необратимая полимеризация", "Обратимое физическое размягчение при нагревании (45–70 °C) и затвердевание при охлаждении без химической реакции", "Реакция гидратации с водой", "Полиприсоединение"], 1, "Процесс чисто физический и обратимый, без химической сшивки."],
+    [5, "61", "Почему термопластические массы не применяют для снятия полного оттиска при наличии естественных зубов?", ["Они слишком дорогие", "Они неэластичны после охлаждения и дают сильные оттяжки в зонах поднутрений", "Они растворяются в слюне", "Они не прилипают к ложке"], 1, "При выведении из поднутрений жёсткий термопластик деформируется (оттягивается)."],
+    [5, "61", "Для какой цели термопластические карандаши («Керр») успешно применяют при подготовке к бюгельному протезированию?", ["Для моделирования кламмеров", "Для функциональной окантовки краёв индивидуальных ложек", "Для дублирования моделей", "Для полировки КХС"], 1, "Термопластиком удобно оформлять клапанную зону по краю индивидуальной ложки."],
+    [5, "61", "Какие основные компоненты входят в состав термопластических масс?", ["Альгинат натрия и вода", "Смолы (канифоль, шеллак), парафин, церезин, стеарин и наполнители (тальк)", "Кварц и кристобалит", "ПММА и ММА"], 1, "Комбинация смол, восков и наполнителей задаёт температуру размягчения 45–70 °C."],
+
+    // Билет 72
+    [5, "72", "В чём принципиальное химическое отличие А-силиконов от С-силиконов?", ["А-силиконы твердеют на воде", "С-силиконы твердеют по реакции поликонденсации с выделением спирта (дают усадку), а А-силиконы — по полиприсоединению без побочных продуктов", "А-силиконы неэластичны", "С-силиконы не имеют катализатора"], 1, "Отсутствие побочных продуктов у А-силиконов гарантирует почти нулевую усадку (<0,05–0,1%)."],
+    [5, "72", "В какой срок необходимо отлить модель по оттиску из С-силикона («Спидекс», «Зетаплюс»)?", ["В течение 1–2 часов", "Через 2 недели", "Только через 24 часа", "Срок не имеет значения"], 0, "Испарение этилового спирта вызывает усадку С-силикона (0,3–0,6%), поэтому отливать модель нужно в первые 1–2 часа."],
+    [5, "72", "Какое преимущество дают А-силиконы (поливинилсилоксаны) при передаче оттиска в удалённую зуботехническую лабораторию?", ["Их можно кипятить", "Стабильность размеров сохраняется несколько дней, и по одному оттиску можно отлить несколько точных моделей", "Они стоят дешевле гипса", "Они не требуют ложки"], 1, "Высокая размерная стабильность позволяет отсроченную и повторную отливку моделей."],
+    [5, "72", "Из каких двух слоёв состоит классический двухслойный силиконовый оттиск?", ["Из гипса и воска", "Из базовой (густой) массы и корригирующей (жидкой) массы", "Из альгината и стенса", "Из пластмассы и лака"], 1, "Базовая масса создаёт жёсткую опору, а корригирующая точно воспроизводит микрорельеф зубов и десны."],
+
+    // Билет 76
+    [5, "76", "Какой материал для индивидуальных ложек полимеризуется в фотополимеризаторе за 3–5 минут и не содержит остаточного мономера ММА?", ["«Фторакс»", "Светоотверждаемые пластины на основе уретандиметакрилата («Мегатрей», «Палитра»)", "Базисный воск", "«Протакрил-М»"], 1, "Фотополимерные пластины — современный стандарт: быстрое изготовление, высокая жёсткость и отсутствие усадки."],
+    [5, "76", "Каким методом изготавливают индивидуальные ложки из самотвердеющих пластмасс («Протакрил-М», «Редонт»)?", ["Методом литья КХС", "Методом свободной формовки из пластмассового теста непосредственно на модели", "Методом вакуумного штампования", "Методом пайки"], 1, "Тесто раскатывают в пластину, обжимают по модели и дают полимеризоваться 10–15 минут."],
+    [5, "76", "Каким способом получают индивидуальные ложки из термопластических пластин (полистирол, поликарбонат)?", ["В водяной бане", "Методом вакуумного штампования (термоформования)", "На вибростолике", "В фотополимеризаторе"], 1, "Разогретую пластину обжимают по модели под вакуумом."],
+    [5, "76", "Почему базисный воск непригоден для изготовления индивидуальной ложки под эластичные (силиконовые/альгинатные) оттиски?", ["Он слишком твёрдый", "Он размягчается при температуре полости рта и деформируется при выведении из поднутрений", "Он растворяется в слюне", "Он токсичен"], 1, "Восковая ложка не обладает необходимой жёсткостью для эластичных масс."],
+
+    // ==================== ГРУППА 6 (15 билетов: 3, 6, 8, 14, 16, 17, 20, 22, 23, 25, 33, 60, 62, 65, 73) ====================
+    // Билет 3
+    [6, "3", "Какова максимально допустимая зольность литьевых (бюгельных) восков при прокаливании опоки?", ["Не более 5%", "Не более 0,02–0,05% (полное выгорание без остатка)", "10–15%", "Зольность не имеет значения"], 1, "Зольный остаток загрязняет расплав и вызывает газовые раковины и поры в металлическом каркасе."],
+    [6, "3", "Какие требования предъявляются к твёрдости и пластичности литьевых восков?", ["Мягкие при комнатной температуре и хрупкие при нагреве", "Высокая пластичность при нагреве (40–50 °C) и достаточная твёрдость при комнатной температуре", "Жидкие при 20 °C", "Не плавятся до 200 °C"], 1, "Твёрдость при 20–25 °C защищает тонкую восковую репродукцию от деформации."],
+    [6, "3", "Какой из перечисленных материалов относится к литьевым (бюгельным) воскам?", ["«Фторакс»", "«Восколит-1», «Лавакс», «Формодент»", "«Репин»", "«Силамин»"], 1, "Это специализированные беззольные воски для моделирования каркасов."],
+    [6, "3", "Почему литьевой воск должен иметь контрастный цвет (синий, зелёный, красный) по отношению к огнеупорной модели?", ["Для эстетики", "Для чёткого визуального контроля границ, толщины и переходов элементов каркаса", "Чтобы снизить температуру плавления", "Для ускорения литья"], 1, "Контраст позволяет технику точно контролировать толщину плеч кламмеров и дуги."],
+
+    // Билет 6
+    [6, "6", "Какова химическая формула медицинского (полуводного) гипса?", ["CaSO4 · 2H2O", "CaSO4 · 0,5H2O", "CaCO3", "SiO2"], 1, "Медицинский гипс — это полуводный сульфат кальция."],
+    [6, "6", "При какой температуре обжига природного двуводного гипса получают его полуводную форму?", ["50–60 °C", "110–180 °C", "500–600 °C", "1200 °C"], 1, "Термический обжиг при 110–180 °C удаляет часть кристаллизационной воды."],
+    [6, "6", "Чем отличается альфа-полугидрат (супергипс) от бета-полугидрата (обычного медицинского гипса)?", ["Бета-гипс прочнее", "Альфа-гипс получают автоклавированием под давлением; он имеет плотные кристаллы, минимальное расширение и высокую прочность", "Альфа-гипс не твердеет с водой", "Разницы нет"], 1, "Плотная кристаллическая структура супергипса обеспечивает прочность 35–50 МПа и расширение <0,1%."],
+    [6, "6", "Какая химическая реакция происходит при затворении порошка медицинского гипса водой?", ["Эндотермическая реакция разложения", "Экзотермическая реакция гидратации с переходом в двуводный сульфат кальция (CaSO4 · 2H2O)", "Полимеризация", "Окисление"], 1, "Присоединение воды сопровождается кристаллизацией и выделением тепла."],
+
+    // Билет 8
+    [6, "8", "Какова главная цель дублирования рабочей гипсовой модели при изготовлении бюгельного протеза?", ["Сохранить копию для архива", "Получить точную копию из огнеупорной массы, чтобы отлить каркас без снятия восковой репродукции с модели", "Увеличить размер модели на 10%", "Проверить окклюзию"], 1, "Литьё непосредственно на огнеупорной модели полностью исключает деформацию тонкого воскового каркаса."],
+    [6, "8", "Какие два основных класса материалов используют для дублирования рабочей модели?", ["Гипс и стенс", "Обратимые гидроколлоиды («Гелин», «Вирагель») и дублирующие А-силиконы", "Акриловые пластмассы и воски", "КХС и титан"], 1, "Гидроколлоиды и дублирующие силиконы точно передают рельеф и легко снимаются с модели."],
+    [6, "8", "Какое преимущество имеют дублирующие А-силиконы перед гидроколлоидными массами («Гелин»)?", ["Их нужно варить при 90 °C", "Отсутствие усадки, не требуют нагрева и охлаждения в воде, выше точность", "Они дешевле воды", "Их можно использовать 100 раз"], 1, "Силиконы не подвержены синерезису и не расплавляют восковую изоляцию на модели."],
+    [6, "8", "На каком этапе лабораторного процесса проводится дублирование рабочей модели?", ["До параллелометрии", "После параллелометрии, блокировки поднутрений и создания восковой изоляции", "После литья каркаса", "После постановки искусственных зубов"], 1, "Дублируют уже полностью подготовленную модель с изоляцией под дугу и сёдла."],
+
+    // Билет 14
+    [6, "14", "Какие вещества являются ускорителями схватывания гипса?", ["Бура, сахар, спирт", "Поваренная соль NaCl (2–3%), сульфат калия K2SO4, тёплая вода (30–40 °C)", "Холодная вода и глицерин", "Вазелин"], 1, "2–3% раствор NaCl и тёплая вода ускоряют кристаллизацию гипса."],
+    [6, "14", "Какие вещества замедляют схватывание гипса?", ["Поваренная соль 2%", "Бура, сахар, спирт, глицерин, холодная вода", "Тёплая вода 40 °C", "Сульфат калия"], 1, "Эти добавки тормозят образование центров кристаллизации."],
+    [6, "14", "Каково объёмное расширение супергипса IV класса при твердении по сравнению с обычным медицинским гипсом?", ["У супергипса 2–3%", "У супергипса 0,05–0,1%, у обычного гипса 0,2–0,5%", "Гипс даёт усадку 1%", "Оба расширяются на 5%"], 1, "Минимальное расширение супергипса критически важно для точности посадки цельнолитого каркаса."],
+    [6, "14", "Каково среднее время окончательного схватывания медицинского гипса при нормальной температуре воды?", ["1–2 минуты", "8–15 минут", "40–60 минут", "2 часа"], 1, "Начало схватывания 4–6 мин, окончательное — 8–15 мин."],
+
+    // Билет 16
+    [6, "16", "Зачем подготовленную гипсовую модель замачивают в воде комнатной температуры на 10–15 минут перед заливкой гидроколлоидной дублирующей массы?", ["Чтобы смыть воск", "Чтобы вытеснить воздух из пор гипса и предотвратить вытягивание влаги из дублирующей массы", "Чтобы модель стала мягкой", "Чтобы ускорить закипание геля"], 1, "Сухой гипс вытянет воду из гидроколлоида и выделит пузырьки воздуха, испортив поверхность формы."],
+    [6, "16", "До какой температуры остужают расплавленную гидроколлоидную массу («Гелин») перед заливкой в кювету для дублирования?", ["До 90–100 °C", "До 45–50 °C", "До 10 °C", "До 75 °C"], 1, "При 45–50 °C масса текуча, но не расплавляет восковую блокировку и изоляцию на модели."],
+    [6, "16", "Для чего готовую и высушенную (при 150–200 °C) огнеупорную модель пропитывают модельным воском или закрепителем?", ["Чтобы она не расплавилась при литье", "Для придания поверхностной прочности, гладкости и хорошей адгезии восковых заготовок каркаса", "Чтобы увеличить её размер", "Чтобы окрасить в белый цвет"], 1, "Поверхность огнеупорной массы пориста и рыхла; пропитка укрепляет её перед моделированием."],
+    [6, "16", "На каком оборудовании заливают огнеупорную массу в дублирующую форму для удаления пузырьков воздуха?", ["В центрифуге", "На вибростолике (предварительно замешав в вакуумном смесителе)", "В водяной бане", "Под прессом"], 1, "Вакуумное замешивание и вибростолик гарантируют плотную, безпористую огнеупорную модель."],
+
+    // Билет 17
+    [6, "17", "Какова стандартная толщина пластин базисного воска и его основной компонент?", ["Толщина 0,3 мм; основа — канифоль", "Толщина 1,5–2,0 мм; основа — парафин (70–80%)", "Толщина 5 мм; основа — силикон", "Толщина 0,5 мм; основа — карнаубский воск"], 1, "Базисный воск выпускается в розовых пластинах 1,5–2 мм преимущественно на основе парафина."],
+    [6, "17", "Какова температура размягчения базисного воска?", ["20–25 °C", "45–55 °C", "90–100 °C", "120 °C"], 1, "При 45–55 °C он пластичен и удобен для формовки, а при 37 °C сохраняет форму во рту."],
+    [6, "17", "Для какой цели базисный воск применяется на этапе определения центральной окклюзии?", ["Для отливки моделей", "Для изготовления восковых базисов с окклюзионными валиками (прикусных шаблонов)", "Для дублирования моделей", "Для полировки кламмеров"], 1, "Восковые прикусные шаблоны позволяют зафиксировать высоту прикуса и центральное соотношение челюстей."],
+    [6, "17", "Можно ли использовать обычный базисный воск для моделирования тонких плеч кламмеров под литьё?", ["Да, это лучший материал", "Нет, он слишком мягок при комнатной температуре, даёт большую усадку и может иметь зольность", "Да, если смешать его с гипсом", "Только для верхней челюсти"], 1, "Для каркасов применяют специальные твёрдые беззольные литьевые воски."],
+
+    // Билет 20
+    [6, "20", "Какой вид воска имеет повышенную температуру плавления (65–70 °C) и используется для блокировки поднутрений на модели перед дублированием гидроколлоидом?", ["Базисный воск", "Блокадный (фрезерный) воск", "Липкий воск", "Пчелиный воск"], 1, "Высокая температура плавления не даёт блокировочному воску расплавиться при заливке тёплого гидроколлоида (45–50 °C)."],
+    [6, "20", "Для чего в зуботехнической лаборатории применяется липкий воск (на основе канифоли)?", ["Для моделирования дуг", "Для прочного склеивания фрагментов гипсовых оттисков и фиксации деталей протеза перед пайкой", "Для изоляции нёбного торуса", "Для постановки зубов"], 1, "Липкий воск хрупок при комнатной температуре и не деформируется, а ломается при смещении, что гарантирует точность."],
+    [6, "20", "Какой воск («Модевакс», «Лавакс») используют для моделирования несъемных конструкций (коронок, вкладок) и элементов каркасов?", ["Базисный воск", "Моделировочный литьевой воск", "Ортокор", "Стенс"], 1, "Эти воски обладают минимальной усадкой, высокой точностью и нулевой зольностью."],
+    [6, "20", "К какой группе стоматологических материалов относятся все моделировочные воски?", ["К основным (конструкционным)", "К вспомогательным", "К оттискным", "К формовочным"], 1, "Воск не остаётся в готовом протезе — он заменяется на металл или пластмассу."],
+
+    // Билет 22
+    [6, "22", "Какова максимальная рабочая температура нагрева гипсосодержащей кристобалитовой массы «Бюгелит»?", ["500 °C", "До 1100 °C", "1700 °C", "2000 °C"], 1, "Гипсовое связующее выдерживает нагрев только до ~1100 °C."],
+    [6, "22", "Почему гипсосодержащая масса «Бюгелит» непригодна для литья кобальтохромового сплава (КХС)?", ["Она слишком прочная", "Выше 1100 °C гипс разлагается с выделением сернистого газа, вызывая пористость и хрупкость отливки КХС (t плавл. 1350–1450 °C)", "Она не расширяется", "Она растворяет КХС"], 1, "Для КХС требуются исключительно бесгипсовые (фосфатные/силикатные) огнеупорные массы."],
+    [6, "22", "Для литья каких сплавов применяют гипсосодержащие кристобалитовые массы?", ["Для титана", "Для сплавов золота и других благородных/легкоплавких сплавов (t плавл. ниже 1100 °C)", "Для нержавеющей стали", "Для КХС"], 1, "Температура плавления золотых сплавов (~900–1000 °C) безопасна для гипсового связующего."],
+    [6, "22", "Какова роль кристобалита в составе огнеупорных масс?", ["Ускоряет застывание гипса", "Обеспечивает термическое расширение формы при нагреве для компенсации усадки металла", "Снижает температуру плавления металла", "Придаёт белый цвет"], 1, "Полиморфное превращение кристобалита даёт необходимое расширение формы."],
+
+    // Билет 23
+    [6, "23", "Какой природный растительный воск добавляют в восковые смеси для повышения температуры плавления, твёрдости и придания глянца?", ["Парафин", "Карнаубский воск", "Пчелиный воск", "Стеарин"], 1, "Карнаубский воск (с листьев пальмы) — самый тугоплавкий и твёрдый природный воск."],
+    [6, "23", "Какую роль в восковых смесях играет пчелиный воск?", ["Делает смесь хрупкой", "Придаёт вязкость, мягкость и снижает хрупкость парафина", "Повышает температуру плавления до 150 °C", "Служит красителем"], 1, "Пчелиный воск пластифицирует хрупкий парафин."],
+    [6, "23", "Зачем в восковые смеси вводят минеральный воск церезин?", ["Для запаха", "Для устранения крупнокристаллической структуры парафина и повышения однородности", "Для липкости", "Для растворимости в воде"], 1, "Церезин делает структуру воска мелкокристаллической и пластичной."],
+    [6, "23", "Какой компонент обеспечивает адгезию и липкость в специализированных восковых смесях?", ["Тальк", "Смолы (канифоль, даммара)", "Парафин", "Вода"], 1, "Смолы придают восковой композиции клеящие свойства."],
+
+    // Билет 25
+    [6, "25", "К какому классу огнеупорных масс относится «Кристосил 1»?", ["Гипсосодержащие массы", "Бесгипсовые (силикатные/фосфатные) высокоогнеупорные массы", "Термопластические массы", "Альгинатные массы"], 1, "Отсутствие гипса позволяет применять её для высокотемпературного литья."],
+    [6, "25", "Какую температуру нагрева выдерживает огнеупорная масса «Кристосил 1» без разложения?", ["До 800 °C", "До 1650–1700 °C", "До 1050 °C", "До 400 °C"], 1, "Высокая огнеупорность делает её идеальной для литья КХС (1350–1450 °C)."],
+    [6, "25", "Какую главную технологическую проблему решает высокое термическое расширение массы «Кристосил 1»?", ["Ускоряет выплавление воска", "Компенсирует значительную литейную усадку КХС (1,8–2,2%) при охлаждении", "Облегчает пескоструйную очистку", "Уменьшает вес каркаса"], 1, "Без компенсационного расширения формы отлитый каркас окажется меньше модели и не сядет на зубы."],
+    [6, "25", "Какие компоненты составляют огнеупорную основу массы «Кристосил 1»?", ["Окись цинка и тальк", "Тонкомолотый кварц и кристобалит (SiO2)", "Полуводный гипс", "Метилметакрилат"], 1, "Кварц и кристобалит обеспечивают огнеупорность и термическое расширение."],
+
+    // Билет 33
+    [6, "33", "Какую главную функцию выполняет разделительный альгинатный лак («Изокол») при гипсовке протеза в кювету?", ["Склеивает гипс с пластмассой", "Изолирует гипс от пластмассы, предотвращая проникновение мономера в гипс и побеление/пористость базиса", "Ускоряет полимеризацию", "Заменяет полировку"], 1, "Плёнка лака создаёт гладкую поверхность базиса и не даёт гипсу впитывать мономер."],
+    [6, "33", "Чем изолируют выраженный нёбный торус на рабочей модели перед дублированием?", ["Вазелином", "Оловянной/свинцовой фольгой или бюгельным воском толщиной 0,3–0,5 мм (до 1,0 мм)", "Альгинатным лаком", "Супергипсом"], 1, "Фольга или воск создают физический зазор, снимающий давление дуги с костного выступа."],
+    [6, "33", "Для чего предназначены покрывные материалы (закрепители) в бюгельной технике?", ["Для покрытия готовых искусственных зубов", "Для пропитки и упрочнения поверхностного слоя огнеупорной модели перед моделированием воскового каркаса", "Для защиты рук техника", "Для покраски дуги"], 1, "Закрепители устраняют осыпание огнеупорной модели и улучшают прилипание воска."],
+    [6, "33", "Что произойдёт, если забыть покрыть гипсовую пресс-форму в кювете изоляционным лаком перед паковкой пластмассы?", ["Пластмасса не затвердеет", "Гипс намертво прилипнет к пластмассе, а поверхность базиса станет белёсой и пористой", "Каркас расплавится", "Искусственные зубы растворятся"], 1, "Мономер проникнет в поры гипса, образуя трудноудаляемый «гипсово-пластмассовый» слой."],
+
+    // Билет 60
+    [6, "60", "Каким инструментом срезают излишки блокировочного воска на опорных зубах при подготовке модели к дублированию?", ["Обычным скальпелем на глаз", "Восковым ножом (шабером) в параллелометре строго по выбранному пути введения", "Твердосплавной фрезой", "Шпателем для замешивания гипса"], 1, "Срезание в параллелометре гарантирует, что стенки блокировки строго параллельны пути введения протеза."],
+    [6, "60", "Какие участки опорных зубов НЕ замазывают блокировочным воском при подготовке модели?", ["Межзубные промежутки", "Ретенционные зоны под упругие кончики плеч кламмеров (отмеченные калибром)", "Поднутрения ниже дуги", "Костные поднутрения альвеолярного гребня"], 1, "Если заблокировать ретенционную зону, кончик плеча кламмера не сможет войти в поднутрение и удерживать протез."],
+    [6, "60", "Какова толщина восковой изоляционной прокладки, наклеиваемой на беззубые участки альвеолярного гребня под седлосетки?", ["0,1 мм", "0,5–1,0 мм", "2,5–3,0 мм", "4,0 мм"], 1, "Прокладка 0,5–1,0 мм создаёт зазор для затекания базисной пластмассы под сетку."],
+    [6, "60", "Что делают с рабочей моделью на самом последнем этапе её подготовки непосредственно перед заливкой гидроколлоида?", ["Нагревают в муфельной печи до 200 °C", "Замачивают в воде комнатной температуры на 10–15 минут", "Покрывают сухим гипсом", "Обезжиривают ацетоном"], 1, "Замачивание вытесняет воздух из пор гипса и предотвращает пересыхание гидроколлоида."],
+
+    // Билет 62
+    [6, "62", "Как должно изменяться сечение воскового плеча кламмера при моделировке каркаса от руки?", ["Быть одинаковым по всей длине", "Плавно сужаться от основания (тела) к ретенционному кончику", "Утолщаться к кончику", "Иметь резкий ступенчатый переход"], 1, "Плавное сужение (от ~1,5 мм до ~0,6–0,8 мм) обеспечивает правильную упругость и исключает точку перелома."],
+    [6, "62", "На какой модели выполняют моделировку воскового каркаса бюгельного протеза по современной технологии?", ["На вспомогательной модели антагонистов", "Непосредственно на слегка подогретой и пропитанной огнеупорной модели", "На альгинатном оттиске", "На модели из обычного гипса II класса"], 1, "Моделирование на огнеупорной модели позволяет отлить каркас без снятия воска."],
+    [6, "62", "Каким диаметром восковой проволоки чаще всего моделируют элементы ретенционной седлосетки от руки?", ["0,2 мм", "0,8–1,0 мм", "3,0 мм", "5,0 мм"], 1, "Проволока 0,8–1,0 мм обеспечивает достаточную прочность сетки и не утолщает базис."],
+    [6, "62", "На что нужно обратить особое внимание при соединении восковых заготовок дуги, сёдел и кламмеров?", ["Оставить зазор 0,5 мм", "Тщательно спаять все стыки горячим шпателем и плавно загладить без поднутрений и истончений", "Склеить их суперклеем", "Покрыть их гипсом"], 1, "Непропаянные стыки и резкие перепады толщины приводят к недоливам и поломкам металла."],
+
+    // Билет 65
+    [6, "65", "Что представляет собой набор «Формодент»?", ["Набор оттискных ложек", "Набор стандартных восковых заготовок (профилей дуг, кламмеров, сеток, литников) на липкой основе в силиконовых матрицах", "Набор огнеупорных масс", "Набор полировочных паст"], 1, "«Формодент» стандартизирует моделирование всех элементов бюгельного каркаса."],
+    [6, "65", "Какое главное техническое преимущество даёт моделировка с помощью матрицы «Формодент» по сравнению с моделировкой от руки?", ["Не нужна огнеупорная модель", "Гарантированная калиброванная толщина плеч кламмеров и дуги, экономия времени и снижение риска поломок", "Не нужно литьё", "Можно использовать базисный воск"], 1, "Калиброванные профили исключают случайное истончение плеч кламмеров."],
+    [6, "65", "Чем аккуратно прижимают восковые профили «Формодент» к огнеупорной модели?", ["Горячим утюгом", "Теплом пальцев и резиновой кисточкой (или мягким инструментом) по разметке", "Металлическим молотком", "Карборундовым диском"], 1, "Мягкое прижатие сохраняет точную геометрию и толщину стандартного профиля."],
+    [6, "65", "Как соединяют между собой уложенные на модель отдельные профили «Формодент» (дугу, сетку, кламмеры)?", ["Они сами склеиваются при литье", "Проливают и спаивают стыки расплавленным литьевым воском с помощью шпателя", "Сшивают проволокой", "Смазывают лаком «Изокол»"], 1, "Стыки обязательно монолитно проливают литьевым воском."],
+
+    // Билет 73
+    [6, "73", "На какой жидкости замешивают фосфатную огнеупорную массу «Силамин»?", ["На дистиллированной воде с солью", "На специальной жидкости (коллоидный раствор кремнезёма в воде) или растворе этилсиликата", "На мономере ММА", "На спирте"], 1, "Концентрация специальной жидкости позволяет точно регулировать расширение огнеупорной массы."],
+    [6, "73", "Каков коэффициент термического расширения массы «Силамин», компенсирующий усадку КХС?", ["0,1–0,2%", "1,5–1,8%", "5,0–6,0%", "0%"], 1, "Расширение 1,5–1,8% (плюс расширение при твердении) точно компенсирует усадку КХС (~2%)."],
+    [6, "73", "Какие компоненты выступают фосфатным связующим в современных бесгипсовых массах типа «Силамин»?", ["Гипс и мел", "Окись магния (MgO) и однозамещённый фосфат аммония (NH4H2PO4)", "Окись цинка и эвгенол", "Парафин и канифоль"], 1, "Реакция между MgO и фосфатом аммония образует прочное высокоогнеупорное связующее."],
+    [6, "73", "Какую максимальную температуру выдерживает огнеупорная масса «Силамин»?", ["До 900 °C", "До 1650 °C", "До 600 °C", "До 1000 °C"], 1, "Огнеупорность до 1650 °C с запасом перекрывает температуру плавления КХС."],
+
+    // ==================== ГРУППА 7 (5 билетов: 49, 56, 57, 64, 68) ====================
+    // Билет 49
+    [7, "49", "Какую поверхность каркаса бюгельного протеза НЕЛЬЗЯ интенсивно шлифовать и полировать?", ["Наружную поверхность дуги", "Внутреннюю поверхность плеч кламмеров и окклюзионных накладок, прилегающую к зубам", "Наружную поверхность ограничителя базиса", "Боковые грани дуги"], 1, "Сошлифовывание внутренней поверхности кламмеров нарушит точность посадки и фиксацию каркаса."],
+    [7, "49", "Какие пасты применяют на этапе финишной механической полировки каркаса из КХС до зеркального блеска?", ["Зубную пасту с фтором", "Пасту ГОИ, крокус или специальные алмазные полировочные пасты для КХС", "Цинкоксидэвгеноловую пасту", "Вазелин"], 1, "Твёрдый КХС требует высокоабразивных полировочных паст (ГОИ, алмазные)."],
+    [7, "49", "Для чего перед финишной механической полировкой часто применяют электрохимическую полировку (электрополировку) каркаса?", ["Чтобы нагреть каркас", "Для выравнивания микронеровностей и придания блеска в труднодоступных местах (сетки, углы кламмеров)", "Для увеличения толщины дуги", "Для снятия литников"], 1, "Электрополировка равномерно снимает микронный слой металла по всей сложной поверхности каркаса."],
+    [7, "49", "Зачем тщательно полируют наружную поверхность каркаса до зеркального блеска?", ["Только для красоты на витрине", "Для профилактики скопления микробного налёта, коррозии металла и комфорта языка", "Чтобы пластмасса лучше держалась на дуге", "Чтобы уменьшить вес протеза на 50%"], 1, "На идеально гладком металле не фиксируется биоплёнка и не развивается электрохимическая коррозия."],
+
+    // Билет 56
+    [7, "56", "Какой способ плавления КХС является основным современным стандартом в зуботехнической литейной?", ["Бензиновая горелка", "Высокочастотное индукционное плавление (ТВЧ)", "Плавление в муфельной печи", "Паяльная лампа"], 1, "ТВЧ обеспечивает быстрый, равномерный нагрев без пережога и науглероживания сплава."],
+    [7, "56", "За счёт какой силы расплавленный КХС заполняет литейную форму при самом распространённом методе литья каркасов?", ["Под действием силы тяжести", "Под действием центробежной силы (центробежное литьё)", "Под действием магнитного поля", "За счёт капиллярного эффекта"], 1, "Центробежное литьё надёжно проливает тонкие элементы каркаса (кламмеры, сетки)."],
+    [7, "56", "В чём суть вакуумно-компрессионного литья?", ["Металл заливают вручную", "Сочетание вакуума в опоке снизу и избыточного давления инертного газа (аргона) или воздуха сверху", "Литьё под водой", "Литьё без выплавления воска"], 1, "Вакуум удаляет газы из формы, а давление сверху обеспечивает максимальную плотность отливки."],
+    [7, "56", "В какой среде обязательно проводят плавление и литьё титановых каркасов?", ["На открытом воздухе", "В вакуумно-аргоновой среде", "В среде кислорода", "В водяном паре"], 1, "Титан при нагреве мгновенно окисляется на воздухе, поэтому его льют только в инертной среде аргона/вакуума."],
+
+    // Билет 57
+    [7, "57", "Каким абразивом проводят пескоструйную очистку отлитого каркаса от остатков огнеупорной массы и оксидной плёнки?", ["Речным песком", "Оксидом алюминия (Al2O3) зернистостью 110–250 мкм", "Порошком гипса", "Пемзой"], 1, "Оксид алюминия эффективно очищает прочную формовочную массу, не повреждая КХС."],
+    [7, "57", "На каком расстоянии от тела каркаса следует срезать литники сепарационным диском?", ["Заподлицо с углублением в дугу", "Отступая 1–2 мм от каркаса, с последующим аккуратным сошлифовыванием остатков фрезой", "На расстоянии 2 см", "Литники отламывают щипцами"], 1, "Отступ 1–2 мм исключает случайный пропил тонких элементов каркаса диском."],
+    [7, "57", "Что такое «перлы» на внутренней поверхности отлитого каркаса и как с ними поступают при припасовке?", ["Специальные ретенционные шарики", "Микронаплывы металла (из-за пузырьков воздуха при формовке), которые аккуратно удаляют тонким бором до точной посадки на модели", "Окклюзионные накладки", "Элементы ограничителя базиса"], 1, "Удаление перлов необходимо, чтобы каркас без сколов гипса сел на рабочую модель."],
+    [7, "57", "Какова правильная последовательность этапов обработки каркаса после извлечения из опоки?", ["Полировка → пескоструйка → отрезка литников", "Пескоструйная очистка → отрезка литников → припасовка на модели → шлифовка → полировка", "Припасовка во рту → отрезка литников → полировка", "Шлифовка → пескоструйка → припасовка"], 1, "Сначала металл очищают и освобождают от литников, затем припасовывают на модели и только потом шлифуют и полируют."],
+
+    // Билет 64
+    [7, "64", "Каково примерное процентное содержание основных компонентов (кобальта и хрома) в кобальтохромовом сплаве (КХС)?", ["Co 20%, Cr 70%", "Co 60–66%, Cr 26–30%", "Co 90%, Cr 5%", "Co 40%, Cr 40%"], 1, "Кобальт составляет основу (60–66%), а хром (26–30%) обеспечивает пассивацию и коррозионную стойкость."],
+    [7, "64", "Какую роль играет молибден (4–6%) в составе КХС?", ["Снижает температуру плавления до 800 °C", "Измельчает зерно сплава, повышая его прочность и упругость", "Придаёт жёлтый цвет", "Защищает от усадки"], 1, "Молибден формирует мелкозернистую структуру, критически важную для пружинящих кламмеров."],
+    [7, "64", "Какова температура плавления и величина литейной усадки КХС?", ["t плавл. 950 °C, усадка 0,5%", "t плавл. 1350–1450 °C, усадка 1,8–2,2%", "t плавл. 1800 °C, усадка 5%", "t плавл. 1100 °C, усадка 0,1%"], 1, "Высокая температура плавления и усадка ~2% диктуют необходимость специальных бесгипсовых огнеупорных масс."],
+    [7, "64", "За счёт чего КХС обладает высокой коррозионной стойкостью в агрессивной среде полости рта?", ["За счёт покрытия лаком", "За счёт образования тончайшей защитной оксидной плёнки хрома на поверхности", "За счёт наличия золота в составе", "За счёт углерода"], 1, "Хром (26–30%) мгновенно пассивирует поверхность сплава, защищая его от коррозии."],
+
+    // Билет 68
+    [7, "68", "В чём главный риск технологии литья каркаса со снятием восковой репродукции с гипсовой модели?", ["Увеличение времени литья в 5 раз", "Высокий риск деформации тонкого воскового каркаса при снятии с модели", "Невозможность выплавить воск", "Повышенный расход металла"], 1, "Даже микроскопическая деформация воска приведёт к тому, что отлитый каркас не сядет во рту."],
+    [7, "68", "Для каких каркасов допускается применение метода литья со снятием восковой репродукции?", ["Для сложных шинирующих протезов на всю челюсть", "Только для простых, небольших каркасов с короткой дугой при отсутствии поднутрений", "Для всех протезов на верхней челюсти", "Для титановых протезов"], 1, "Для протяжённых каркасов применяется исключительно литьё на огнеупорной модели."],
+    [7, "68", "Как предотвращают деформацию восковой репродукции непосредственно перед её снятием с модели?", ["Охлаждают модель в морозилке", "Устанавливают жёсткую литниковую систему (питатели 2,0–2,5 мм, сведённые в коллектор), служащую каркасом при снятии", "Заливают восковой каркас гипсом", "Снимают каркас по частям и паяют"], 1, "Жёсткая литниковая решётка удерживает геометрию воска при снятии."],
+    [7, "68", "Чем покрывают рабочую супергипсовую модель перед моделированием воска при методе со снятием репродукции?", ["Лаком «Изокол»", "Тонким слоем вазелинового масла (изоляция для свободного отделения воска)", "Жидким стеклом", "Цементом"], 1, "Тонкий слой изоляции позволяет снять восковой каркас без прилипания к гипсу."],
+
+    // ==================== ГРУППА 8 (13 билетов: 9, 11, 36, 39, 40/70, 41/74, 42, 44, 45, 50, 55, 63/69, 66) ====================
+    // Билет 9
+    [8, "9", "Как акриловый базис удерживается на металлической седлосетке каркаса бюгельного протеза?", ["За счёт химической реакции с КХС", "За счёт механической ретенции (пластмасса обтекает ячейки сетки со всех сторон)", "За счёт клея", "За счёт пайки"], 1, "Акрил не имеет химической связи с КХС, поэтому удержание обеспечивается механическим захватом седлосетки."],
+    [8, "9", "Почему границы пластмассового базиса в бюгельном протезе значительно меньше, чем в пластиночном?", ["Для экономии пластмассы", "Потому что основную фиксирующую и стабилизирующую роль выполняют опорно-удерживающие кламмеры и каркас", "Потому что в бюгельном протезе меньше зубов", "Из-за усадки пластмассы"], 1, "Клапанная фиксация на обширном базисе не требуется при наличии литых кламмеров."],
+    [8, "9", "Какие марки базисных пластмасс горячего отверждения наиболее часто применяют для базисов бюгельных протезов?", ["«Протакрил-М», «Редонт»", "«Фторакс», «Этакрил», «Акрил»", "«Спидекс», «Упин»", "«Силамин», «Бюгелит»"], 1, "Базисы изготавливают только из прочных пластмасс горячей полимеризации."],
+    [8, "9", "Какую функцию выполняет базис бюгельного протеза помимо удержания искусственных зубов?", ["Заменяет дугу", "Передаёт часть жевательного давления на слизистую оболочку беззубого альвеолярного отростка и восстанавливает объём атрофированных тканей", "Шинирует передние зубы", "Удерживает каркас на опорных зубах"], 1, "Седловидный базис распределяет нагрузку на беззубый гребень и восстанавливает эстетику десны."],
+
+    // Билет 11
+    [8, "11", "Какое вещество выступает инициатором полимеризации в порошке акриловой базисной пластмассы?", ["Гидрохинон", "Перекись бензоила (0,5–1%)", "Окись титана", "Диметилпаратолуидин"], 1, "При нагревании перекись бензоила распадается на свободные радикалы, запуская полимеризацию."],
+    [8, "11", "Для чего в жидкость (мономер ММА) базисной пластмассы добавляют ингибитор гидрохинон (0,005%)?", ["Для ускорения твердения", "Для предотвращения самопроизвольной преждевременной полимеризации мономера при хранении", "Для окрашивания в розовый цвет", "Для повышения прочности"], 1, "Гидрохинон связывает случайные радикалы, сохраняя мономер жидким при хранении."],
+    [8, "11", "Какое вещество добавляют в жидкость базисных пластмасс в качестве сшивающего агента для повышения прочности и снижения усадки?", ["Воду", "Гликольдиметакрилат", "Этиловый спирт", "Ацетат цинка"], 1, "Сшивающий агент образует поперечные связи между цепями ПММА."],
+    [8, "11", "Что является главной причиной токсико-аллергических реакций слизистой оболочки на акриловый базис?", ["Окись железа", "Повышенное содержание остаточного мономера (метилметакрилата)", "Окись титана", "Перекись бензоила"], 1, "Свободный мономер ММА — сильный цитотоксин и аллерген, поэтому важен строгий режим полимеризации."],
+
+    // Билет 36
+    [8, "36", "При какой температуре кипит жидкий мономер (метилметакрилат) и к какому дефекту базиса приводит быстрый нагрев кюветы до 100 °C?", ["При 60 °C; к гранулярной пористости", "При 100,3 °C; к газовой пористости (пузырькам внутри толстых участков базиса)", "При 150 °C; к трещинам", "При 40 °C; к размягчению"], 1, "Из-за экзотермической реакции внутри пластмассы температура превышает 100 °C, и мономер закипает, образуя газовые поры."],
+    [8, "36", "В воду какой температуры необходимо опускать кювету в начале режима горячей полимеризации на водяной бане?", ["В кипящую воду (100 °C)", "В холодную воду (комнатной температуры 20–25 °C)", "В воду 80 °C", "Температура не важна"], 1, "Плавный подъём от холодной воды до 65–70 °C предотвращает закипание мономера."],
+    [8, "36", "Зачем на заключительном этапе полимеризации кювету кипятят при 100 °C в течение 30–45 минут?", ["Для стерилизации", "Для максимального связывания остаточного мономера", "Для выплавления воска", "Для размягчения гипса"], 1, "Кипячение завершает реакцию полимеризации, снижая остаточный мономер до безопасных <0,5%."],
+    [8, "36", "Почему после завершения полимеризации кювету нельзя сразу охлаждать под струёй холодной воды?", ["Гипс станет слишком твёрдым", "Возникнут внутренние напряжения, коробление базиса и микротрещины в пластмассе", "Пластмасса побелеет", "Растворятся искусственные зубы"], 1, "Медленное остывание вместе с водой сохраняет точность формы и прочность базиса."],
+
+    // Билет 39
+    [8, "39", "Каково главное преимущество искусственных зубов из акриловой пластмассы в бюгельном протезировании?", ["Они абсолютно не стираются", "Монолитная химическая связь с базисом и лёгкость индивидуальной пришлифовки в области элементов каркаса", "Они тяжелее фарфоровых", "Не впитывают красители"], 1, "Химическое слияние с базисом исключает выпадение зубов даже при малой высоте прикуса."],
+    [8, "39", "Какой основной отдалённый недостаток пластмассовых искусственных зубов проявляется через 3–5 лет эксплуатации?", ["Раскалывание при падении", "Повышенная истираемость окклюзионной поверхности, ведущая к снижению высоты прикуса", "Выпадение крампонов", "Сильное стирание естественных антагонистов"], 1, "Низкая износостойкость акрила приводит к стиранию бугров и снижению межальвеолярной высоты."],
+    [8, "39", "Почему пластмассовые зубы со временем могут менять цвет и впитывать запахи?", ["Из-за реакции с металлом каркаса", "Из-за микропористости и водопоглощения акриловой пластмассы", "Из-за отсутствия глазури", "Из-за перекиси бензоила"], 1, "Акрил способен впитывать ротовую жидкость и пищевые пигменты."],
+    [8, "39", "Как пластмассовые зубы влияют на естественные зубы-антагонисты и пародонт?", ["Быстро стирают эмаль антагонистов", "Щадят эмаль антагонистов и слегка амортизируют жевательную нагрузку", "Вызывают «щёлканье» при жевании", "Перегружают ВНЧС"], 1, "Мягкость акрила безопасна для естественных антагонистов и ослабленного пародонта."],
+
+    // Билет 40/70
+    [8, "40/70", "На сколько миллиметров высота нижнего отдела лица в положении центральной окклюзии (ЦО) меньше высоты в состоянии физиологического покоя?", ["Больше на 2–3 мм", "Меньше на 2–3 мм", "Они абсолютно равны", "Меньше на 8–10 мм"], 1, "Межокклюзионный промежуток покоя составляет в норме 2–3 мм."],
+    [8, "40/70", "В какой клинической ситуации при частичной потере зубов модели челюстей можно сопоставить в ЦО без изготовления восковых прикусных шаблонов?", ["При полном отсутствии антагонистов", "При наличии антагонирующих пар зубов минимум в трёх функционально ориентированных группах (справа, слева и впереди)", "При двустороннем концевом дефекте", "Всегда нужны шаблоны"], 1, "Трёхпунктный контакт естественных зубов однозначно фиксирует положение моделей."],
+    [8, "40/70", "Параллельно каким анатомическим ориентирам формируют протетическую плоскость на верхнем окклюзионном валике?", ["Перпендикулярно линии улыбки", "Параллельно зрачковой линии во фронтальном отделе и камперовской горизонтали (носоушной линии) в боковых отделах", "Параллельно краю нижней челюсти", "Произвольно"], 1, "Зрачковая линия и камперовская горизонталь задают физиологическую окклюзионную плоскость."],
+    [8, "40/70", "Какие три основные анатомические ориентирные линии врач наносит на верхний восковой валик после фиксации ЦО?", ["Межевую линию, линию «А», экватор", "Срединную линию (центр лица), линию улыбки и линии клыков", "Линию Кеннеди и линию Нея", "Линию переходной складки"], 1, "Эти ориентиры нужны технику для точного подбора ширины и высоты передних искусственных зубов."],
+
+    // Билет 41/74
+    [8, "41/74", "Где строго должны располагаться искусственные боковые зубы относительно альвеолярного гребня в дуговом протезе?", ["С вестибулярной стороны гребня", "Строго по центру альвеолярного гребня (по межальвеолярной линии)", "С язычной стороны гребня", "Вне зависимости от гребня"], 1, "Постановка по центру гребня направляет жевательное давление вертикально и исключает опрокидывание протеза."],
+    [8, "41/74", "Какую особенность обработки искусственного зуба приходится выполнять при его постановке рядом с опорным зубом, несущим кламмер?", ["Укорачивать жевательную поверхность на 3 мм", "Аккуратно пришлифовывать пришеечную и апроксимальную часть зуба (создавать ложбинку), чтобы обойти ответвление и ограничитель базиса", "Ставить зуб под углом 45°", "Отказаться от этого зуба"], 1, "Пришлифовка пришеечной части позволяет установить зуб плотно к опорному без завышения прикуса."],
+    [8, "41/74", "Почему при концевых дефектах в бюгельных протезах часто не ставят дистальный второй моляр (7-й зуб)?", ["Не хватает места в кювете", "Чтобы уменьшить длину рычага и не перегружать дистальный край концевого седла и опорные зубы", "Он не участвует в жевании", "Для экономии зубов"], 1, "Укорочение зубного ряда на 1 зуб снижает опрокидывающую нагрузку на концевое седло."],
+    [8, "41/74", "После какого обязательного клинического этапа приступают к постановке искусственных зубов на каркасе?", ["После снятия предварительного оттиска", "После проверки и припасовки металлического каркаса в полости рта пациента", "После полимеризации базиса", "До параллелометрии"], 1, "Сначала убеждаются в идеальной посадке каркаса во рту, и только потом ставят зубы."],
+
+    // Билет 42
+    [8, "42", "Каким способом искусственные зубы из фарфора удерживаются в акриловом базисе протеза?", ["За счёт химической связи", "Только механически: с помощью крампонов (передние зубы) или диаторических отверстий (боковые зубы)", "За счёт пайки к каркасу", "За счёт цемента"], 1, "Фарфор химически инертен к акрилу, поэтому требуются механические ретенционные элементы."],
+    [8, "42", "В чём главное эксплуатационное преимущество фарфоровых искусственных зубов перед пластмассовыми?", ["Они легче и не ломаются при падении", "Высочайшая износостойкость (не стираются, удерживают высоту прикуса) и неизменная цветостабильность", "Их легко пришлифовывать у кламмеров", "Они не стучат при жевании"], 1, "Фарфор сохраняет бугры и блеск на протяжении всего срока службы протеза."],
+    [8, "42", "При каком состоянии полости рта фарфоровые зубы противопоказаны?", ["При высоком прикусе", "При выраженной атрофии альвеолярного гребня, заболеваниях пародонта и малой высоте прикуса", "При аллергии на КХС", "При наличии 6 опорных зубов"], 1, "Жёсткий фарфор передаёт повышенное ударное давление на кость, а при малой высоте его невозможно пришлифовать без потери крампонов."],
+    [8, "42", "Какой специфический акустический и механический недостаток характерен для фарфоровых зубов?", ["Быстрое окрашивание чаем", "«Щёлканье» при жевании, хрупкость (сколы при ударе) и повышенное стирание естественных антагонистов", "Размягчение в горячей воде", "Выделение мономера"], 1, "Высокая твёрдость фарфора вызывает стук и ускоренный износ эмали естественных зубов."],
+
+    // Билет 44
+    [8, "44", "Какой способ гипсовки бюгельного протеза в кювету применяют для замены воска на пластмассу?", ["Только обратный способ", "Комбинированный (или прямой) способ", "Безгипсовый способ", "Способ дублирования"], 1, "Обратный способ не применяют, так как металлический каркас при раскрытии кюветы сломает гипсовые зубы модели."],
+    [8, "44", "Что остаётся зафиксированным в основании кюветы, а что переходит в контркювету (верхнюю часть) при комбинированном способе гипсовки бюгельного протеза?", ["Всё остаётся в основании", "Металлический каркас и гипсовые зубы модели остаются в основании, а искусственные зубы переходят в контркювету", "Каркас переходит в контркювету, а искусственные зубы — в основание", "Всё переходит в контркювету"], 1, "Надёжная фиксация каркаса в основании исключает его смещение при прессовании пластмассы."],
+    [8, "44", "Как удаляют воск из кюветы после схватывания гипса в обеих половинах?", ["Выжигают в муфельной печи при 800 °C", "Опускают кювету в кипящую воду на 5–7 минут, раскрывают и вымывают воск струёй кипятка", "Растворяют в мономере", "Выковыривают шпателем на холодную"], 1, "Вываривание в кипятке полностью очищает пресс-форму и седлосетки от воска."],
+    [8, "44", "Чем покрывают гипс основания кюветы перед заливкой контркюветы, чтобы половины кюветы легко разъединились?", ["Липким воском", "Разделительным средством (мыльным раствором, вазелином или выдерживают в холодной воде)", "Суперклеем", "Мономером ММА"], 1, "Разделительный слой препятствует срастанию свежего гипса с застывшим."],
+
+    // Билет 45
+    [8, "45", "Каково максимально допустимое содержание остаточного мономера в качественной базисной пластмассе горячего отверждения?", ["До 5%", "Не более 0,2–0,5%", "До 10%", "15%"], 1, "Содержание остаточного мономера ниже 0,5% гарантирует биоинертность базиса."],
+    [8, "45", "Какое механическое свойство особенно важно для базисной пластмассы в области тонких седловидных частей бюгельного протеза?", ["Высокая пластичность при 37 °C", "Высокая прочность на изгиб и ударная вязкость", "Хрупкость", "Высокое водопоглощение"], 1, "Базис подвергается циклическим жевательным нагрузкам и не должен трескаться."],
+    [8, "45", "Какое технологическое требование к базисным пластмассам позволяет ремонтировать протез в случае скола или добавления зуба?", ["Нерастворимость в мономере", "Способность к починке и химическому соединению с самотвердеющей пластмассой", "Высокая температура плавления", "Отсутствие красителей"], 1, "Ремонтопригодность продлевает срок службы дорогостоящего бюгельного протеза."],
+    [8, "45", "Почему базисная пластмасса должна обладать минимальным водопоглощением?", ["Чтобы протез не тонул в воде", "Чтобы избежать набухания, потери точности прилегания, изменения цвета и колонизации микрофлорой", "Чтобы ускорить полимеризацию", "Чтобы снизить вес"], 1, "Впитывание влаги ухудшает гигиеничность и механические свойства базиса."],
+
+    // Билет 50
+    [8, "50", "В каком соотношении (по массе и по объёму) смешивают порошок и жидкость базисной пластмассы «Фторакс»?", ["1:5", "По массе 2:1 (или 2,5:1), по объёму примерно 2:1–2,5:1", "10:1", "1:2 (жидкости в 2 раза больше)"], 1, "Точная пропорция (2–2,5 части порошка на 1 часть жидкости) предотвращает гранулярную пористость и избыточную усадку."],
+    [8, "50", "В какую стадию созревания пластмассового теста «Фторакс» необходимо проводить паковку в кювету?", ["В песочную стадию", "В тестообразную (рабочую) стадию, когда масса перестаёт липнуть к рукам и стенкам", "В стадию тянущихся нитей", "В резиноподобную стадию"], 1, "Тестообразная стадия (через 15–25 мин) обеспечивает идеальную текучесть и минимальную усадку."],
+    [8, "50", "К чему приведёт паковка пластмассы в резиноподобной (перезревшей) стадии?", ["К идеальной полировке", "К недопрессовке, завышению прикуса, поломке гипсовой формы и внутренним напряжениям", "К газовой пористости", "К ускорению полимеризации"], 1, "Упругая резиноподобная масса не заполняет форму и продавливает гипс."],
+    [8, "50", "Зачем сосуд с замешанной пластмассой «Фторакс» обязательно плотно закрывают крышкой на время созревания?", ["Чтобы не попала пыль", "Чтобы предотвратить испарение летучего мономера (что вызовет гранулярную пористость)", "Чтобы ускорить охлаждение", "Для защиты от света"], 1, "Испарение мономера нарушает соотношение полимер/мономер и делает базис пористым (мраморным)."],
+
+    // Билет 55
+    [8, "55", "За счёт какого химического компонента самотвердеющие пластмассы («Протакрил-М», «Редонт») полимеризуются без нагрева при комнатной температуре?", ["За счёт воды", "За счёт активатора (третичного амина — диметилпаратолуидина) в жидкости, расщепляющего перекись бензоила", "За счёт гидрохинона", "За счёт фтора"], 1, "Химическая пара «инициатор + активатор» запускает радикальную полимеризацию уже при 20 °C."],
+    [8, "55", "Каково содержание остаточного мономера в самотвердеющих пластмассах по сравнению с пластмассами горячего отверждения?", ["Меньше (0,01%)", "Значительно выше (2–4% против <0,5%)", "Одинаковое", "Остаточного мономера нет"], 1, "Холодное отверждение не обеспечивает полного связывания мономера."],
+    [8, "55", "Почему самотвердеющие пластмассы со временем быстрее желтеют в полости рта?", ["Из-за контакта с КХС", "Из-за окисления третичных аминов (активатора)", "Из-за отсутствия пигментов", "Из-за гипса"], 1, "Продукты окисления аминов придают пластмассе желтоватый оттенок."],
+    [8, "55", "Для каких работ применяют самотвердеющие пластмассы в практике бюгельного протезирования?", ["Для изготовления постоянных базисов", "Для починки и перебазировки протезов, изготовления индивидуальных ложек и прикусных шаблонов", "Для литья каркасов", "Для дублирования моделей"], 1, "Быстрое твердение (10–15 мин) удобно для починок и вспомогательных конструкций, но прочность ниже для постоянных базисов."],
+
+    // Билет 63/69
+    [8, "63/69", "На какие две главные группы делятся все материалы, применяемые в ортопедической стоматологии?", ["На дорогие и дешёвые", "На основные (конструкционные) и вспомогательные", "На твёрдые и жидкие", "На металлические и гипсовые"], 1, "Конструкционные формируют сам протез, а вспомогательные используются на этапах его изготовления."],
+    [8, "63/69", "Какой из перечисленных материалов относится к основным (конструкционным)?", ["Огнеупорная масса «Силамин»", "Кобальтохромовый сплав (КХС)", "Альгинатная масса «Упин»", "Литьевой воск «Лавакс»"], 1, "КХС непосредственно входит в состав готового бюгельного протеза."],
+    [8, "63/69", "К какой группе материалов относятся гипс, оттискные массы, воски, формовочные массы, лаки, припои и полировочные пасты?", ["К основным (конструкционным)", "К вспомогательным", "К полимерным базисам", "К керамическим"], 1, "Все они применяются в процессе производства, но не являются телом готового протеза (кроме припоев в паяных конструкциях, но в классификации их традиционно относят к вспомогательным)."],
+    [8, "63/69", "Какие три главных класса материалов входят в группу основных (конструкционных)?", ["Гипсы, воски, силиконы", "Металлы и сплавы, полимеры (пластмассы), стоматологическая керамика (фарфор, ситаллы)", "Лаки, флюсы, абразивы", "Гидроколлоиды, эластомеры, термопластики"], 1, "Это три фундаментальных класса конструкционных материалов в ортопедии."],
+
+    // Билет 66
+    [8, "66", "При каких клинических условиях показаны эластические пластмассы («Ортосил», «ПМ-01», «Моллопласт-Б») в качестве мягкой подкладки базиса?", ["При идеально ровном гребне", "При острых краях альвеолярного гребня, экзостозах и тонкой болезненной слизистой оболочке", "При наличии всех зубов", "Для ускорения полировки"], 1, "Мягкая подкладка амортизирует жевательное давление над болезненными костными выступами."],
+    [8, "66", "Какое технологическое требование является критическим для долговечности двухслойного базиса с эластической подкладкой?", ["Возможность легко отрывать подкладку", "Прочное (монолитное) соединение эластической подкладки с жёстким акриловым базисом", "Высокое водопоглощение", "Наличие остаточного мономера 5%"], 1, "Отслоение мягкой подкладки от жёсткого базиса быстро приводит к скоплению инфекции и негодности протеза."],
+    [8, "66", "Какая главная проблема возникает при старении акриловых эластических подкладок в полости рта?", ["Они становятся слишком мягкими", "Вымывание пластификатора, из-за чего подкладка «дубеет» (теряет эластичность) и колонизируется грибками Candida", "Они растворяются за неделю", "Они окрашивают КХС"], 1, "Поэтому к ним предъявляют строгое требование сохранения длительной эластичности и биостойкости."],
+    [8, "66", "Какой тип эластических подкладок (на силиконовой или акриловой основе) дольше сохраняет упругость в среде полости рта?", ["Акриловые с пластификатором", "Силиконовые эластические подкладки («Моллопласт-Б», «Ортосил»)", "Восковые", "Альгинатные"], 1, "Силиконовые подкладки не теряют пластификатор и сохраняют эластичность значительно дольше акриловых."]
+  ];
+
+  /* ============================================================================
+     СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+     ============================================================================ */
+  let state = {
+    mode: 'train',           // 'train' | 'exam'
+    selectedGroups: new Set(GROUPS.map(g => g.id)),
+    questionCount: 20,
+    quizQuestions: [],       // массив объектов текущей сессии
+    currentIndex: 0,
+    answers: [],             // { qObj, chosenIdx, isCorrect }
+    timerSeconds: 0,
+    timerInterval: null,
+    answeredCurrent: false
+  };
+
+  /* ============================================================================
+     УТИЛИТЫ
+     ============================================================================ */
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function getGroupById(id) {
+    return GROUPS.find(g => g.id === id);
+  }
+
+  function getAvailablePool() {
+    return QUESTIONS_RAW.filter(q => state.selectedGroups.has(q[0]));
+  }
+
+  /* ============================================================================
+     ИНИЦИАЛИЗАЦИЯ СТАРТОВОГО ЭКРАНА
+     ============================================================================ */
+  function initApp() {
+    document.getElementById('totalDbBadge').textContent = `База: ${QUESTIONS_RAW.length} вопросов`;
+    renderGroups();
+    updatePoolUI();
+  }
+
+  function renderGroups() {
+    const container = document.getElementById('groupsContainer');
+    container.innerHTML = '';
+
+    GROUPS.forEach(g => {
+      const count = QUESTIONS_RAW.filter(q => q[0] === g.id).length;
+      const ticketCount = count / 4;
+      const isSelected = state.selectedGroups.has(g.id);
+
+      const label = document.createElement('label');
+      label.className = `group-item ${isSelected ? 'selected' : ''}`;
+      label.innerHTML = `
+        <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleGroup(${g.id}, this.checked)">
+        <div class="group-info">
+          <div class="group-name">${g.id}. ${g.name}</div>
+          <div class="group-meta">${ticketCount} бил. • ${count} вопр. (билеты: ${g.tickets})</div>
+        </div>
+      `;
+      container.appendChild(label);
+    });
+  }
+
+  function selectMode(mode) {
+    state.mode = mode;
+    document.getElementById('modeTrain').classList.toggle('active', mode === 'train');
+    document.getElementById('modeExam').classList.toggle('active', mode === 'exam');
+  }
+
+  function toggleGroup(id, checked) {
+    if (checked) state.selectedGroups.add(id);
+    else state.selectedGroups.delete(id);
+    renderGroups();
+    updatePoolUI();
+  }
+
+  function toggleAllGroups(selectAll) {
+    state.selectedGroups = selectAll ? new Set(GROUPS.map(g => g.id)) : new Set();
+    renderGroups();
+    updatePoolUI();
+  }
+
+  function updatePoolUI() {
+    const poolSize = getAvailablePool().length;
+    const slider = document.getElementById('countSlider');
+    const input = document.getElementById('countInput');
+    const startBtn = document.getElementById('startBtn');
+    const summary = document.getElementById('poolSummary');
+
+    if (poolSize === 0) {
+      slider.max = 1;
+      slider.value = 1;
+      input.value = 0;
+      startBtn.disabled = true;
+      summary.innerHTML = `Выберите хотя бы одну тематическую группу`;
+      return;
+    }
+
+    startBtn.disabled = false;
+    slider.max = poolSize;
+    input.max = poolSize;
+
+    if (state.questionCount > poolSize) state.questionCount = poolSize;
+    if (state.questionCount < 1) state.questionCount = Math.min(20, poolSize);
+
+    slider.value = state.questionCount;
+    input.value = state.questionCount;
+    summary.innerHTML = `Доступно в выбранных группах: <strong>${poolSize}</strong> вопр.`;
+    highlightActivePreset(poolSize);
+  }
+
+  function syncCountFromSlider() {
+    const val = parseInt(document.getElementById('countSlider').value, 10) || 1;
+    state.questionCount = val;
+    document.getElementById('countInput').value = val;
+    highlightActivePreset(getAvailablePool().length);
+  }
+
+  function syncCountFromInput() {
+    const max = getAvailablePool().length || 1;
+    let val = parseInt(document.getElementById('countInput').value, 10);
+    if (isNaN(val) || val < 1) val = 1;
+    if (val > max) val = max;
+    state.questionCount = val;
+    document.getElementById('countSlider').value = val;
+    highlightActivePreset(max);
+  }
+
+  function setPreset(val) {
+    const max = getAvailablePool().length;
+    if (max === 0) return;
+    state.questionCount = (val === 'all') ? max : Math.min(val, max);
+    document.getElementById('countSlider').value = state.questionCount;
+    document.getElementById('countInput').value = state.questionCount;
+    highlightActivePreset(max);
+  }
+
+  function highlightActivePreset(max) {
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      const v = btn.getAttribute('data-val');
+      const isMatch = (v === 'all' && state.questionCount === max) || (parseInt(v, 10) === state.questionCount);
+      btn.classList.toggle('active', isMatch);
+    });
+  }
+
+  /* ============================================================================
+     ЗАПУСК И ПРОХОЖДЕНИЕ ТЕСТА
+     ============================================================================ */
+  function buildSessionQuestions(rawList, count) {
+    const shuffled = shuffleArray(rawList).slice(0, count);
+    return shuffled.map(item => {
+      // Перемешиваем 4 варианта ответа и сохраняем новый индекс правильного
+      const indexedOpts = item[3].map((text, idx) => ({ text, isCorrect: idx === item[4] }));
+      const shuffledOpts = shuffleArray(indexedOpts);
+      const newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+      return {
+        raw: item,
+        groupId: item[0],
+        ticket: item[1],
+        text: item[2],
+        options: shuffledOpts.map(o => o.text),
+        correctIdx: newCorrectIdx,
+        explanation: item[5]
+      };
+    });
+  }
+
+  function startQuiz(customRawList = null, customCount = null) {
+    const pool = customRawList || getAvailablePool();
+    if (!pool.length) return;
+
+    const count = customCount ? Math.min(customCount, pool.length) : Math.min(state.questionCount, pool.length);
+    state.quizQuestions = buildSessionQuestions(pool, count);
+    state.currentIndex = 0;
+    state.answers = [];
+    state.timerSeconds = 0;
+    state.answeredCurrent = false;
+
+    clearInterval(state.timerInterval);
+    document.getElementById('quizTimer').textContent = '00:00';
+    state.timerInterval = setInterval(() => {
+      state.timerSeconds++;
+      document.getElementById('quizTimer').textContent = formatTime(state.timerSeconds);
+    }, 1000);
+
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.add('hidden');
+    document.getElementById('reviewCard').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderCurrentQuestion() {
+    const q = state.quizQuestions[state.currentIndex];
+    const total = state.quizQuestions.length;
+    const group = getGroupById(q.groupId);
+
+    state.answeredCurrent = false;
+
+    document.getElementById('quizCounter').textContent = `Вопрос ${state.currentIndex + 1} из ${total}`;
+    document.getElementById('progressFill').style.width = `${((state.currentIndex) / total) * 100}%`;
+    document.getElementById('tagTicket').textContent = `Билет № ${q.ticket}`;
+    document.getElementById('tagGroup').textContent = `Группа ${group.id}: ${group.name}`;
+    document.getElementById('questionText').textContent = q.text;
+
+    const expBox = document.getElementById('explanationBox');
+    expBox.classList.add('hidden');
+
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.disabled = true;
+    nextBtn.textContent = (state.currentIndex === total - 1) ? 'Завершить и показать итоги' : 'Следующий вопрос →';
+
+    const list = document.getElementById('optionsList');
+    list.innerHTML = '';
+    const keys = ['1', '2', '3', '4'];
+
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-card';
+      btn.innerHTML = `<span class="option-key">${keys[idx]}</span><span>${optText}</span>`;
+      btn.onclick = () => handleOptionSelect(idx);
+      list.appendChild(btn);
+    });
+  }
+
+  function handleOptionSelect(chosenIdx) {
+    if (state.answeredCurrent) return;
+    state.answeredCurrent = true;
+
+    const q = state.quizQuestions[state.currentIndex];
+    const isCorrect = (chosenIdx === q.correctIdx);
+    state.answers.push({ qObj: q, chosenIdx, isCorrect });
+
+    const optionBtns = document.querySelectorAll('#optionsList .option-card');
+    optionBtns.forEach(b => b.disabled = true);
+
+    if (state.mode === 'train') {
+      optionBtns[q.correctIdx].classList.add('correct');
+      if (!isCorrect) {
+        optionBtns[chosenIdx].classList.add('wrong');
+      }
+      document.getElementById('explanationText').textContent = q.explanation;
+      document.getElementById('explanationBox').classList.remove('hidden');
+    } else {
+      optionBtns[chosenIdx].classList.add('selected');
+    }
+
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  function nextQuestion() {
+    if (!state.answeredCurrent) return;
+    if (state.currentIndex < state.quizQuestions.length - 1) {
+      state.currentIndex++;
+      renderCurrentQuestion();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  /* Клавиатурное управление (1-4 и Enter) */
+  document.addEventListener('keydown', (e) => {
+    const quizVisible = !document.getElementById('quizScreen').classList.contains('hidden');
+    const modalVisible = !document.getElementById('finishModal').classList.contains('hidden');
+    if (!quizVisible || modalVisible) return;
+
+    if (['1', '2', '3', '4'].includes(e.key) && !state.answeredCurrent) {
+      handleOptionSelect(parseInt(e.key, 10) - 1);
+    } else if (e.key === 'Enter' && state.answeredCurrent) {
+      e.preventDefault();
+      nextQuestion();
+    }
+  });
+
+  /* Модальное окно досрочного завершения */
+  function openFinishModal() {
+    document.getElementById('finishModal').classList.remove('hidden');
+  }
+
+  function closeFinishModal() {
+    document.getElementById('finishModal').classList.add('hidden');
+  }
+
+  function confirmEarlyFinish() {
+    closeFinishModal();
+    if (state.answers.length === 0) {
+      goHome();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  /* ============================================================================
+     ЭКРАН РЕЗУЛЬТАТОВ И ДИАГНОСТИКА СЛАБЫХ ГРУПП
+     ============================================================================ */
+  let lastWeakGroupIds = [];
+  let lastWrongRaw = [];
+
+  function finishQuiz() {
+    clearInterval(state.timerInterval);
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+
+    const total = state.answers.length;
+    const correct = state.answers.filter(a => a.isCorrect).length;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    let grade = '2 (Неудовл.)';
+    if (pct >= 90) grade = '5 (Отлично)';
+    else if (pct >= 75) grade = '4 (Хорошо)';
+    else if (pct >= 60) grade = '3 (Удовл.)';
+
+    document.getElementById('resScore').textContent = `${correct} / ${total}`;
+    document.getElementById('resPercent').textContent = `${pct}%`;
+    document.getElementById('resGrade').textContent = grade;
+    document.getElementById('resTime').textContent = formatTime(state.timerSeconds);
+
+    // Группируем статистику по затронутым группам
+    const groupStats = {};
+    state.answers.forEach(ans => {
+      const gid = ans.qObj.groupId;
+      if (!groupStats[gid]) {
+        groupStats[gid] = { groupId: gid, total: 0, correct: 0, wrongTickets: new Set() };
+      }
+      groupStats[gid].total++;
+      if (ans.isCorrect) {
+        groupStats[gid].correct++;
+      } else {
+        groupStats[gid].wrongTickets.add(ans.qObj.ticket);
+      }
+    });
+
+    const statsArr = Object.values(groupStats).sort((a, b) => a.groupId - b.groupId);
+    lastWeakGroupIds = [];
+    lastWrongRaw = state.answers.filter(a => !a.isCorrect).map(a => a.qObj.raw);
+
+    // Блок отстающих групп (< 75%)
+    const weakBlock = document.getElementById('weakBlock');
+    const weakGroups = statsArr.filter(s => Math.round((s.correct / s.total) * 100) < 75);
+
+    if (weakGroups.length === 0) {
+      weakBlock.className = 'weak-alert all-good';
+      weakBlock.innerHTML = `
+        <h3>Отличный результат! Отстающих групп не выявлено</h3>
+        <p style="font-size:0.9rem; color:#166534;">По всем затронутым тематическим группам набран порог 75% и выше. Вы уверенно владеете материалом.</p>
+      `;
+    } else {
+      weakBlock.className = 'weak-alert';
+      let html = `<h3>Отстающие группы (результат ниже 75% — нужно подтянуть):</h3>`;
+      weakGroups.forEach(wg => {
+        lastWeakGroupIds.push(wg.groupId);
+        const g = getGroupById(wg.groupId);
+        const gPct = Math.round((wg.correct / wg.total) * 100);
+        const ticketsStr = Array.from(wg.wrongTickets).map(t => `№ ${t}`).join(', ');
+        html += `
+          <div class="weak-item">
+            <div class="weak-item-header">
+              <span>Группа ${g.id}: ${g.name}</span>
+              <span>${gPct}% (${wg.correct}/${wg.total})</span>
+            </div>
+            <div class="weak-tickets">Ошибки в билетах: <strong>${ticketsStr}</strong></div>
+          </div>
+        `;
+      });
+      weakBlock.innerHTML = html;
+    }
+
+    // Детальная аналитика (полосы прогресса)
+    const analyticsList = document.getElementById('analyticsList');
+    analyticsList.innerHTML = '';
+    statsArr.forEach(s => {
+      const g = getGroupById(s.groupId);
+      const gPct = Math.round((s.correct / s.total) * 100);
+      const barClass = gPct >= 75 ? 'bar-good' : (gPct >= 50 ? 'bar-warn' : 'bar-bad');
+
+      const row = document.createElement('div');
+      row.className = 'analytics-row';
+      row.innerHTML = `
+        <div class="analytics-header">
+          <span>Группа ${g.id}: ${g.name}</span>
+          <span>${gPct}% (${s.correct} из ${s.total})</span>
+        </div>
+        <div class="analytics-bar-track">
+          <div class="analytics-bar-fill ${barClass}" style="width:${gPct}%"></div>
+        </div>
+      `;
+      analyticsList.appendChild(row);
+    });
+
+    // Кнопки действий
+    document.getElementById('btnPracticeWeak').classList.toggle('hidden', lastWeakGroupIds.length === 0);
+    document.getElementById('btnRetryWrong').classList.toggle('hidden', lastWrongRaw.length === 0);
+
+    // Подготовка разбора всех ответов
+    renderReviewList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderReviewList() {
+    const list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    state.answers.forEach((ans, idx) => {
+      const q = ans.qObj;
+      const g = getGroupById(q.groupId);
+      const div = document.createElement('div');
+      div.className = `review-item ${ans.isCorrect ? 'rev-correct' : 'rev-wrong'}`;
+      div.innerHTML = `
+        <div class="question-tags" style="margin-bottom:4px;">
+          <span class="tag tag-ticket">Вопрос ${idx + 1} • Билет № ${q.ticket}</span>
+          <span class="tag tag-group">Группа ${g.id}</span>
+        </div>
+        <div class="review-q">${q.text}</div>
+        <div class="review-ans">Ваш ответ: <strong style="color:${ans.isCorrect ? 'var(--success)' : 'var(--danger)'}">${q.options[ans.chosenIdx]}</strong></div>
+        ${!ans.isCorrect ? `<div class="review-ans">Правильный ответ: <strong style="color:var(--success)">${q.options[q.correctIdx]}</strong></div>` : ''}
+        <div class="review-exp"><strong>Пояснение:</strong> ${q.explanation}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function toggleReview() {
+    const card = document.getElementById('reviewCard');
+    card.classList.toggle('hidden');
+    if (!card.classList.contains('hidden')) {
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function practiceWeakGroups() {
+    if (!lastWeakGroupIds.length) return;
+    const weakPool = QUESTIONS_RAW.filter(q => lastWeakGroupIds.includes(q[0]));
+    startQuiz(weakPool, Math.min(20, weakPool.length));
+  }
+
+  function retryWrongQuestions() {
+    if (!lastWrongRaw.length) return;
+    startQuiz(lastWrongRaw, lastWrongRaw.length);
+  }
+
+  function goHome() {
+    clearInterval(state.timerInterval);
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.add('hidden');
+    document.getElementById('reviewCard').classList.add('hidden');
+    document.getElementById('startScreen').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Старт приложения
+  window.onload = initApp;
+</script>
+</body>
+</html>
